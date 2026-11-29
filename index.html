@@ -1,10 +1,16 @@
-```html
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>이순신 장군과 거북선 | 한글학교 인터랙티브 역사관</title>
+  <meta name="description" content="이순신 이야기, 명언 카드, 배와 조류 실험, 거북선 조립과 나의 일기로 배우는 한글학교 역사 탐험관." />
+  <link rel="stylesheet" href="learning.css" />
+  <link rel="stylesheet" href="sea-lab.css" />
+  <link rel="stylesheet" href="activity-exports.css" />
+  <script src="learning.js" defer></script>
+  <script src="sea-lab.js" defer></script>
+  <script src="activity-exports.js" defer></script>
 
   <!-- Google Fonts: Gowun Batang (제목/전통 감성) & Noto Sans KR (본문 가독성) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -201,7 +207,7 @@
       50% { transform: scale(1.18); opacity: 1; }
     }
     .dragon-smoke-active .dragon-flame {
-      animation: flameFlicker 0.28s ease-in-out infinite;
+      animation: flameFlicker 0.18s ease-out 2;
       transform-box: fill-box;
       transform-origin: right center;
     }
@@ -294,7 +300,7 @@
   <div id="app-stage">
 
     <!-- 상단 헤더 & 내비게이션 바 -->
-    <header class="bg-navy text-sand px-3 py-2.5 sm:px-5 sm:py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5 shrink-0 z-30 shadow-sm border-b-2 border-brass/50">
+    <header class="museum-header bg-navy text-sand">
       <!-- 좌측 타이틀 로고 -->
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-brass/20 border border-brass/60 flex items-center justify-center shrink-0">
@@ -318,28 +324,20 @@
         </div>
       </div>
 
-      <!-- 중앙 4개 학습 섹션 탭 (태블릿/데스크톱 상단 배치) -->
-      <nav aria-label="학습 메뉴" class="order-3 lg:order-2 w-full lg:w-auto grid grid-cols-4 lg:flex items-center gap-1.5 bg-black/20 p-1 rounded-xl">
-        <button data-tab="story" class="nav-tab active flex flex-col sm:flex-row items-center justify-center gap-1 px-2 py-2 lg:px-3.5 lg:py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer">
-          <span class="text-sm sm:text-base">📜</span>
-          <span class="truncate">장군 이야기</span>
-        </button>
-        <button data-tab="ship" class="nav-tab flex flex-col sm:flex-row items-center justify-center gap-1 px-2 py-2 lg:px-3.5 lg:py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer">
-          <span class="text-sm sm:text-base">🐢</span>
-          <span class="truncate">거북선 탐험</span>
-        </button>
-        <button data-tab="battle" class="nav-tab flex flex-col sm:flex-row items-center justify-center gap-1 px-2 py-2 lg:px-3.5 lg:py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer">
-          <span class="text-sm sm:text-base">⚓</span>
-          <span class="truncate">학익진 작전</span>
-        </button>
-        <button data-tab="quiz" class="nav-tab flex flex-col sm:flex-row items-center justify-center gap-1 px-2 py-2 lg:px-3.5 lg:py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer">
-          <span class="text-sm sm:text-base">🏅</span>
-          <span class="truncate">수군 퀴즈</span>
-        </button>
+      <!-- 학습 섹션: 태블릿에서는 두 번째 줄, 작은 화면에서는 가로 스크롤 -->
+      <nav class="museum-nav" aria-label="학습 메뉴" role="tablist">
+        <button type="button" data-tab="story" class="nav-tab"><span aria-hidden="true">📜</span><span>장군 이야기</span></button>
+        <button type="button" data-tab="ship" class="nav-tab"><span aria-hidden="true">🐢</span><span>거북선 탐험</span></button>
+        <button type="button" data-tab="battle" class="nav-tab"><span aria-hidden="true">⚓</span><span>학익진 작전</span></button>
+        <button type="button" data-tab="quotes" class="nav-tab"><span aria-hidden="true">💬</span><span>명언 카드</span></button>
+        <button type="button" data-tab="lab" class="nav-tab"><span aria-hidden="true">🌊</span><span>바다 실험실</span></button>
+        <button type="button" data-tab="build" class="nav-tab"><span aria-hidden="true">🛠️</span><span>배 만들기</span></button>
+        <button type="button" data-tab="journal" class="nav-tab"><span aria-hidden="true">✍️</span><span>나의 일기</span></button>
+        <button type="button" data-tab="quiz" class="nav-tab"><span aria-hidden="true">🏅</span><span>수군 퀴즈</span></button>
       </nav>
 
       <!-- 우측 교사용 보조 기능 (쉬운 영어 뜻 보기 & 효과음 토글) -->
-      <div class="order-2 lg:order-3 flex items-center gap-1.5 shrink-0">
+      <div class="museum-tools flex items-center gap-1.5 shrink-0">
         <button id="toggle-english-btn" type="button" aria-pressed="false"
           class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-sand/30 bg-sand/10 hover:bg-sand/20 text-sand transition-all cursor-pointer"
           title="한국어 낱말이 낯선 학생들을 위해 쉬운 영어 뜻을 함께 보여줍니다">
@@ -407,6 +405,14 @@
             <p id="story-body-en" class="en-gloss-block mt-2 pt-2 border-t border-mist text-xs sm:text-sm text-wood leading-relaxed"></p>
           </div>
 
+          <details class="museum-source-note">
+            <summary>이야기의 출처 확인하기</summary>
+            <p>어린 시절은 류성룡의 기록, 마지막 말과 12척 보고는 이분의 「행록」 등으로 전해져요. 「함께 생각하기」와 「작전 풀이」는 학습용 문장이고 실제 발언 인용이 아니에요.</p>
+            <a href="https://encykorea.aks.ac.kr/Article/E0044900" target="_blank" rel="noopener noreferrer">한국민족문화대백과사전 · 이순신</a>
+            <a href="https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i302300" target="_blank" rel="noopener noreferrer">우리역사넷 · 명량해전</a>
+            <a href="https://contents.history.go.kr/mobile/ts/view.do?levelId=ts_b03" target="_blank" rel="noopener noreferrer">우리역사넷 · 난중일기</a>
+            <a href="https://museum.seoul.go.kr/chd/board/NR_boardView.do?bbsCd=1059&amp;seq=20210223093337909" target="_blank" rel="noopener noreferrer">서울역사박물관 · 무과 합격자와 이순신</a>
+          </details>
           <!-- 한글학교 학생을 위한 [오늘의 핵심 낱말] 박스 -->
           <div class="mt-auto bg-gradient-to-r from-navy/[0.04] to-celadon/[0.08] rounded-xl p-3.5 border border-celadon/25">
             <div class="flex items-center gap-2 mb-2">
@@ -444,6 +450,7 @@
             </button>
           </div>
 
+          <p class="museum-model-note">학습용 재구성 · 덮개의 철갑 여부와 정확한 내부 층수는 연구 중이에요.</p>
           <!-- 거북선 SVG 캔버스 -->
           <div id="ship-svg-stage" class="flex-1 relative flex items-center justify-center overflow-hidden xray-off select-none"
             style="background: linear-gradient(180deg, #EBF2F4 0%, #D9E8EC 55%, #2B547E 55%, #1E3A5F 100%);">
@@ -455,7 +462,7 @@
             </div>
 
             <!-- 정교한 커스텀 인라인 SVG 거북선 -->
-            <svg id="turtle-ship-svg" viewBox="0 0 760 440" class="w-full h-full max-h-[460px] object-contain" role="img" aria-label="거북선 인터랙티브 그림">
+            <svg id="turtle-ship-svg" viewBox="0 0 760 440" class="w-full h-full max-h-[460px] object-contain" role="img" aria-label="거북선 학습용 재구성 그림: 내부 층수와 배치는 확정되지 않음">
               <defs>
                 <!-- 하늘 및 구름 그라데이션 -->
                 <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
@@ -476,9 +483,9 @@
                 </linearGradient>
                 <!-- 등껍질 덮개 그라데이션 -->
                 <linearGradient id="shellGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#6B7A72"/>
-                  <stop offset="50%" stop-color="#4B5B58"/>
-                  <stop offset="100%" stop-color="#364444"/>
+                  <stop offset="0%" stop-color="#B58A59"/>
+                  <stop offset="50%" stop-color="#906641"/>
+                  <stop offset="100%" stop-color="#68482E"/>
                 </linearGradient>
                 <!-- 황동/금빛 용머리 그라데이션 -->
                 <linearGradient id="dragonGold" x1="0" y1="0" x2="1" y2="1">
@@ -493,7 +500,7 @@
                 </linearGradient>
                 <!-- 육각형 거북 등껍질 패턴 -->
                 <pattern id="hexShell" width="28" height="24" patternUnits="userSpaceOnUse">
-                  <path d="M14 0 L28 6 L28 18 L14 24 L0 18 L0 6 Z" fill="none" stroke="#8C9E96" stroke-width="1.2" opacity="0.45"/>
+                  <path d="M0 6 H28 M0 18 H28 M10 6 V18 M22 18 V24" fill="none" stroke="#D8BA87" stroke-width="1" opacity="0.4"/>
                 </pattern>
               </defs>
 
@@ -550,7 +557,7 @@
 
                   <!-- 1층 (아래층): 노 젓는 수군 & 식량/무기 보관 -->
                   <g opacity="0.95">
-                    <text x="220" y="256" fill="#E5C07B" font-size="11.5" font-weight="700">1층: 노 젓기 &amp; 휴식·창고</text>
+                    <text x="220" y="256" fill="#E5C07B" font-size="11.5" font-weight="700">노 젓기·물자 보관 공간(예시)</text>
                     <!-- 보급 항아리 & 상자 -->
                     <rect x="524" y="272" width="26" height="24" rx="3" fill="#9C724E" stroke="#422C1C"/>
                     <ellipse cx="563" cy="285" rx="10" ry="12" fill="#7C583C" stroke="#422C1C"/>
@@ -573,7 +580,7 @@
 
                   <!-- 2층 (위층): 대포 & 전투 공간 -->
                   <g opacity="0.95">
-                    <text x="224" y="182" fill="#F2D9A0" font-size="11.5" font-weight="700">2층: 대포 발사 &amp; 전투 갑판</text>
+                    <text x="224" y="182" fill="#F2D9A0" font-size="11.5" font-weight="700">화포를 다루는 공간(예시)</text>
                     <!-- 내부 대포 3문 -->
                     <g transform="translate(262, 206)">
                       <rect x="0" y="6" width="32" height="10" rx="3" fill="#46525A" stroke="#9AA8B0"/>
@@ -666,9 +673,9 @@
                   <!-- 연기 & 불꽃 효과 그룹 (클릭 시 활성화) -->
                   <g id="dragon-fx-group" class="opacity-0 transition-opacity duration-300">
                     <!-- 화염 -->
-                    <path class="dragon-flame" d="M116 196 Q84 184 68 198 Q88 212 116 202 Z" fill="#E87A3E"/>
-                    <path class="dragon-flame" d="M116 197 Q94 191 84 198 Q96 205 116 200 Z" fill="#F9DC7F"/>
-                    <!-- 유황 연기 구름들 -->
+                    <path class="dragon-flame" d="M116 193 L103 189 L107 198 L100 202 L116 202 Z" fill="#E87A3E"/>
+                    <path class="dragon-flame" d="M116 197 L107 194 L109 199 L116 200 Z" fill="#F9DC7F"/>
+                    <!-- 포 발사 연기를 표현한 효과 -->
                     <circle class="smoke-puff-1" cx="95" cy="192" r="14" fill="#E2E5E4" opacity="0.85"/>
                     <circle class="smoke-puff-2" cx="82" cy="184" r="18" fill="#CDD4D2" opacity="0.75"/>
                     <circle class="smoke-puff-3" cx="68" cy="176" r="15" fill="#B5C0BE" opacity="0.65"/>
@@ -791,7 +798,7 @@
 
               <p id="ship-part-desc" class="text-[15px] leading-relaxed text-ink mt-2">
                 왼쪽 거북선 그림 위에 반짝이는 <strong>1번부터 6번 핀</strong>을 눌러보세요.
-                세계 최초의 돌격선 거북선이 왜 그렇게 강했는지 알 수 있어요!
+                조선 수군의 돌격용 군선, 거북선의 특징을 살펴볼 수 있어요!
               </p>
               <p id="ship-part-desc-en" class="en-gloss-block mt-2 pt-2 border-t border-mist text-xs text-wood leading-relaxed">
                 Tap the glowing pins (1 to 6) on the Turtle Ship to explore its amazing design!
@@ -803,7 +810,7 @@
               <span class="text-lg shrink-0">💡</span>
               <div class="text-xs sm:text-sm text-wood leading-snug">
                 <strong class="text-navy block mb-0.5">탐험 팁!</strong>
-                <span id="ship-fact-text">위쪽의 <strong>[투시 모드]</strong> 버튼을 누르면 거북선 껍질 안쪽 2층 구조를 들여다볼 수 있어요.</span>
+                <span id="ship-fact-text"><strong>[투시 모드]</strong>로 내부 공간을 살펴봐요. 정확한 층수와 배치는 연구 중이며, 그림은 학습용 재구성이에요.</span>
               </div>
             </div>
           </div>
@@ -833,6 +840,7 @@
             </span>
           </div>
 
+          <p class="museum-model-note">학익진의 원리를 보여 주는 작전 모형이에요. 배의 개수·배치·지형은 실제 축척과 달라요.</p>
           <!-- 바다 지도 SVG -->
           <div class="flex-1 relative bg-[#CFE2E3] overflow-hidden flex items-center justify-center">
             <!-- 승리 배너 오버레이 -->
@@ -1053,7 +1061,7 @@
               <div class="mt-3 flex justify-end">
                 <button id="quiz-next-btn" type="button"
                   class="px-5 py-2.5 rounded-xl bg-navy text-sand font-bold text-sm hover:bg-navy/90 transition-all shadow-sm cursor-pointer">
-                  다음 문제 →
+                  다음 문제
                 </button>
               </div>
             </div>
@@ -1078,12 +1086,12 @@
               임 명 장
             </h2>
             <p class="en-gloss-block text-xs font-semibold text-celadon -mt-2">
-              Certificate of Honorary Joseon Naval Explorer
+              Certificate of an Honourary Joseon Naval Explorer
             </p>
 
             <!-- 학생 이름 입력 및 실시간 반영 -->
             <div class="flex flex-wrap items-center justify-center gap-2 my-1">
-              <span class="text-sm font-bold text-wood">성명:</span>
+              <label for="student-name-input" class="text-sm font-bold text-wood">성명:</label>
               <input id="student-name-input" type="text" maxlength="14" placeholder="여기에 이름을 적어요"
                 class="font-serif font-bold text-center text-lg sm:text-xl text-navy bg-hanji border-b-2 border-brass px-3 py-1 rounded-t-lg focus:outline-none focus:border-navy w-48 sm:w-56" />
               <span class="text-sm font-bold text-wood">어린이</span>
@@ -1126,6 +1134,10 @@
         </div>
       </section>
 
+      <section id="panel-quotes" class="tab-panel flex-1 min-h-0 flex-col h-full"></section>
+      <section id="panel-lab" class="tab-panel flex-1 min-h-0 flex-col h-full"></section>
+      <section id="panel-build" class="tab-panel flex-1 min-h-0 flex-col h-full"></section>
+      <section id="panel-journal" class="tab-panel flex-1 min-h-0 flex-col h-full"></section>
     </main>
   </div>
 
@@ -1244,14 +1256,14 @@
           shortTitle: '어린 시절과 꿈',
           era: '1545년 ~ 어린 시절',
           eraEn: 'Childhood & Dreams',
-          title: '정의롭고 책임감 있던 소년 이순신',
-          titleEn: 'A Brave and Responsible Boy',
-          quote: '"대장 놀이를 할 때도 언제나 친구들을 공정하게 이끌었어요."',
-          body: '이순신 장군은 어릴 때부터 친구들과 전쟁 놀이를 하며 대장 역할을 맡곤 했어요. 하지만 힘으로 친구를 괴롭히지 않고, 약속을 꼭 지키며 약한 사람을 돕는 정의로운 소년이었답니다. 나무로 활을 만들어 쏘며 나라를 지키는 멋진 장군이 되기를 꿈꾸었어요.',
-          bodyEn: 'Even as a young boy, Yi Sun-sin was fair, brave, and responsible. He practiced archery with wooden bows and dreamed of protecting his country.',
+          title: '기록으로 만나는 어린 이순신',
+          titleEn: 'Meeting Young Yi Sun-sin Through Records',
+          quote: '함께 생각하기: 친구들과 힘을 모으려면 어떤 태도가 필요할까요?',
+          body: '이순신은 1545년에 태어났어요. 어린 시절을 알았던 류성룡은 이순신이 활쏘기를 좋아하고 친구들과 전쟁놀이를 했다고 기록했어요. 옛 기록을 읽으면 어린 시절의 모습을 조금씩 살펴볼 수 있답니다.',
+          bodyEn: 'Yi Sun-sin was born in 1545. Ryu Seong-ryong, who knew him as a child, wrote that he enjoyed archery and playing at battles with his friends.',
           vocab: [
-            { word: '정의롭다', meaning: '바르고 옳은 일을 지키려는 마음이에요.', en: 'Righteous / Fair' },
-            { word: '책임감', meaning: '맡은 일을 끝까지 해내려는 마음이에요.', en: 'Sense of responsibility' }
+            { word: '기록', meaning: '일어난 일이나 생각을 글 등으로 남긴 것이에요.', en: 'Record' },
+            { word: '활쏘기', meaning: '활에 화살을 걸어 목표를 향해 쏘는 일이에요.', en: 'Archery' }
           ],
           svg: `
             <svg viewBox="0 0 320 220" class="w-full h-full">
@@ -1286,15 +1298,15 @@
         {
           step: '2단계',
           shortTitle: '무과 급제와 준비',
-          era: '1576년 ~ 1591년',
+          era: '1572년 ~ 1592년',
           eraEn: 'Military Exam & Preparation',
           title: '실패를 딛고 일어나 바다를 준비하다',
           titleEn: 'Perseverance & Preparing for War',
-          quote: '"다리가 부러져도 포기하지 않고 버드나무 가지로 묶고 끝까지 달렸어요!"',
-          body: '이순신 장군은 첫 번째 무과(장군 시험)에서 말에서 떨어져 다리가 부러졌지만, 버드나무 껍질로 다리를 묶고 끝까지 시험을 마쳤어요. 4년 뒤 마침내 당당히 합격했지요! 임진왜란이 일어나기 전에는 미리 거북선을 만들고 군사들을 훈련하며 철저하게 나라를 지킬 준비를 했어요.',
-          bodyEn: 'He fell off a horse during his first exam and broke his leg, yet tied it with willow bark and refused to give up. Later he passed and built the Turtle Ship before the war began.',
+          quote: '함께 생각하기: 한 번 실패한 뒤 다시 도전한 적이 있나요?',
+          body: '1572년, 이순신은 무관을 뽑는 시험에서 말을 타다가 떨어져 다리를 다치고 합격하지 못했어요. 다시 준비해 1576년에 무과에 급제했지요. 1591년 전라좌수사가 된 뒤에는 군사들을 훈련하고 군관들과 거북선을 건조하며 전쟁에 대비했어요.',
+          bodyEn: 'After a riding accident and an unsuccessful exam in 1572, he passed the military examination in 1576. As a naval commander from 1591, he trained crews and worked with officers to prepare warships, including turtle ships.',
           vocab: [
-            { word: '무과 급제', meaning: '조선 시대에 장군이 되는 시험에 합격하는 것이에요.', en: 'Passing the military exam' },
+            { word: '무과 급제', meaning: '조선 시대에 무관을 뽑는 시험에 합격하는 것이에요.', en: 'Passing the military exam' },
             { word: '불굴의 의지', meaning: '어려움이 있어도 절대 포기하지 않는 단단한 마음이에요.', en: 'Unbreakable determination' }
           ],
           svg: `
@@ -1333,7 +1345,7 @@
           eraEn: 'Battle of Hansando (1592)',
           title: '학의 날개 전술, 한산도 대첩 승리!',
           titleEn: 'Great Victory with the Crane-Wing Formation',
-          quote: '"넓은 바다로 유인한 뒤, 학이 날개를 펼치듯 적을 감싸라!"',
+          quote: '작전 풀이: 넓은 바다로 유인한 뒤, 학이 날개를 펼친 모양으로 배를 배치했어요.',
           body: '1592년 임진왜란이 일어났을 때, 이순신 장군은 적은 수의 배로도 지혜로운 전술을 펼쳐 큰 승리를 거두었어요. 특히 한산도 앞바다에서는 배들을 반원 모양으로 펼쳐 사방에서 대포를 쏘는 「학익진」으로 적의 배들을 크게 물리쳤답니다.',
           bodyEn: 'At the Battle of Hansando, Admiral Yi lured enemy ships into open water and surrounded them with the Crane-Wing formation (Hakikjin), winning one of history’s greatest naval victories.',
           vocab: [
@@ -1375,14 +1387,14 @@
           shortTitle: '명량 해전',
           era: '1597년 정유재란',
           eraEn: 'Battle of Myeongnyang (1597)',
-          title: '12척의 배로 이룬 기적, 명량 해전',
-          titleEn: 'Miracle of the 12 Ships at Myeongnyang',
-          quote: '"신에게는 아직 12척의 배가 남아 있사옵니다."',
-          body: '전쟁이 다시 일어났을 때 조선 수군에 남은 배는 단 12척뿐이었어요. 하지만 이순신 장군은 물살이 아주 빠르고 좁은 「울돌목」 바다의 지형을 이용해 133척이나 되는 적함들을 막아냈어요. 두려움을 용기로 바꾼 기적 같은 승리였답니다!',
-          bodyEn: 'With only 12 ships left against 133 enemy vessels, Admiral Yi used the fierce swirling currents of the Uldolmok Strait to achieve a miraculous victory.',
+          title: '13척의 전선으로 맞선 명량 해전',
+          titleEn: 'Thirteen Warships at Myeongnyang',
+          quote: '“신에게는 아직 12척의 배가 남아 있습니다.” — 전투 전 보고로 전해지는 말의 현대어 번역',
+          body: '칠천량해전 뒤 수군을 다시 모을 때는 12척을 인계받았고, 명량해전 당시 전선은 13척으로 설명돼요. 이순신과 수군은 울돌목의 지형과 조류를 살피고 힘을 모아, 133척으로 전해지는 일본 전선에 맞서 승리했어요. 133척은 직접 맞선 전선 규모로, 모두 침몰시켰다는 뜻은 아니에요.',
+          bodyEn: 'Twelve warships were reported before the battle; the Korean fleet at Myeongnyang is generally described as thirteen warships. It faced a Japanese battle force reported as 133 vessels. Leadership, crews, weapons, geography and currents all mattered; 133 does not mean that every enemy ship sank.',
           vocab: [
             { word: '울돌목', meaning: '바닷물이 소리를 내며 세차게 소용돌이치는 좁은 바다예요.', en: 'Uldolmok Strait (roaring currents)' },
-            { word: '기적', meaning: '믿기 어려울 만큼 놀랍고 대단한 일이에요.', en: 'Miracle' }
+            { word: '전선', meaning: '바다에서 전투를 하는 데 쓰는 배예요.', en: 'Warship' }
           ],
           svg: `
             <svg viewBox="0 0 320 220" class="w-full h-full">
@@ -1401,10 +1413,10 @@
                 <line x1="60" y1="4" x2="60" y2="34" stroke="#F6F3EB" stroke-width="3"/>
                 <path d="M62 6 L92 14 L62 24 Z" fill="#C44D3A"/>
               </g>
-              <!-- '12척' 상징 엠블럼 -->
+              <!-- 명량해전 당시 전선 수를 표시 -->
               <g transform="translate(248, 54)">
                 <circle r="30" fill="#C19249" fill-opacity="0.22" stroke="#E5C07B" stroke-width="2"/>
-                <text y="6" text-anchor="middle" fill="#F6F3EB" font-family="Gowun Batang, serif" font-weight="700" font-size="18">12척</text>
+                <text y="6" text-anchor="middle" fill="#F6F3EB" font-family="Gowun Batang, serif" font-weight="700" font-size="18">13척</text>
               </g>
             </svg>`
         },
@@ -1413,11 +1425,11 @@
           shortTitle: '난중일기와 마지막',
           era: '1592년 ~ 1598년',
           eraEn: 'War Diary & Legacy',
-          title: '매일 기록한 진심, 『난중일기』',
+          title: '전쟁과 일상을 기록한 『난중일기』',
           titleEn: 'Nanjung Ilgi: A Diary of Love for Country',
-          quote: '"싸움이 한창 급하니, 내가 죽었다는 말을 절대 알리지 마라."',
-          body: '이순신 장군은 전쟁 중에도 7년 동안 거의 매일 「난중일기」를 썼어요. 날씨, 훈련 이야기, 백성과 어머니를 걱정하는 따뜻한 마음이 고스란히 담겨 있지요. 마지막 노량 해전에서 나라를 지키다 세상을 떠나셨지만, 그 용기와 정직함은 지금도 우리 마음에 살아 있어요.',
-          bodyEn: 'For 7 years during the war, he wrote his famous diary, Nanjung Ilgi, recording daily battles, weather, and his deep care for his mother and the Korean people.',
+          quote: '“싸움이 급하다. 나의 죽음을 알리지 말라.” — 이분의 「행록」에 전해지는 마지막 말의 현대어 번역',
+          body: '이순신 장군은 1592년부터 1598년까지 전쟁과 생활을 일기에 꾸준히 기록했어요. 날씨, 군사들의 일, 가족을 걱정하는 마음도 담겨 있지요. 기록이 없는 날도 있어요. 1598년 노량해전에서는 명나라 진린의 수군과 함께 싸우다가 전사했어요.',
+          bodyEn: 'From 1592 to 1598, Yi recorded war and daily life in Nanjung Ilgi, including the weather, his crews and his family. Some dates have no entries. He died in the Battle of Noryang, fought alongside the Ming navy led by Chen Lin.',
           vocab: [
             { word: '난중일기', meaning: '이순신 장군이 전쟁 중에 직접 쓴 소중한 일기예요.', en: 'War Diary of Yi Sun-sin' },
             { word: '애국심', meaning: '자신의 나라와 백성을 깊이 사랑하고 아끼는 마음이에요.', en: 'Patriotism / Love of country' }
@@ -1462,21 +1474,21 @@
           num: 1,
           short: '용머리',
           icon: '🐉',
-          title: '불과 연기를 뿜는 「용머리」',
-          titleEn: 'Dragon Head (Cannon & Smoke)',
-          desc: '거북선 맨 앞의 위엄 있는 용머리 입속에는 대포가 숨어 있어요! 또 유황과 염초를 태워 매캐한 연기를 뿜어내어, 적군을 깜짝 놀라게 하고 우리 배의 움직임을 가리는 연막 역할도 했답니다.',
-          descEn: 'The fierce dragon head fired cannons and blew thick sulfur smoke to frighten enemies and hide the ship’s movement.',
-          fact: '지금 거북선 그림을 보세요! 용머리에서 유황 연기와 불꽃이 뿜어져 나오고 있어요!'
+          title: '포를 쏘는 「용머리」',
+          titleEn: 'Dragon Head and Cannon',
+          desc: '임진왜란 때의 기록에는 거북선 앞에 용머리를 달고 입에서 포를 쏘았다고 나와요. 후대 거북선 설명에는 연기를 내보내는 머리도 등장해요. 서로 다른 시기의 모습을 구분해서 보아야 해요.',
+          descEn: 'Wartime records describe a dragon head that could fire a cannon. Smoke-producing heads appear in later descriptions; the designs should not be treated as identical.',
+          fact: '화면의 짧은 섬광과 연기는 포 발사를 표현한 그림이에요. 불을 길게 뿜는 화염방사 장치는 아니에요.'
         },
         roof: {
           num: 2,
           short: '쇠못 덮개',
           icon: '🛡️',
-          title: '적이 못 올라오는 「쇠못 덮개」',
-          titleEn: 'Spiked Iron Roof (Turtle Shell)',
-          desc: '적군들은 칼싸움을 잘해서 우리 배 위로 뛰어오르려 했어요. 하지만 거북선은 단단한 지붕 위에 뾰족한 쇠못과 칼날을 촘촘히 꽂아 두어서, 적이 절대로 뛰어내릴 수 없었답니다!',
-          descEn: 'Sharp iron spikes covered the curved roof so enemy soldiers could not jump onto the deck.',
-          fact: '우리 수군만 지나다닐 수 있도록 등껍질 위에는 좁은 십자(+) 모양 길도 만들어 두었어요.'
+          title: '배 위를 지키는 「쇠못 덮개」',
+          titleEn: 'Spiked Protective Cover',
+          desc: '거북선은 위를 덮고 그 위에 쇠못과 칼날을 꽂아, 적이 배에 올라오는 것을 막으려 했어요. 덮개 전체에 철판을 씌웠는지는 아직 확실하지 않아요. 이 그림은 나무 덮개와 쇠못으로 표현했어요.',
+          descEn: 'A covered top with spikes helped resist boarding. Whether the entire cover was iron-plated remains uncertain; this illustration shows a wooden cover with iron spikes.',
+          fact: '확인된 기록과 아직 의견이 다른 부분을 구별하는 것도 역사 탐험의 중요한 일이에요.'
         },
         cannons: {
           num: 3,
@@ -1484,9 +1496,9 @@
           icon: '💥',
           title: '어느 쪽이든 쏘는 「사방 포구」',
           titleEn: 'All-Around Cannon Ports',
-          desc: '거북선은 앞쪽 용머리, 뒤쪽 꼬리, 그리고 양옆의 수많은 구멍(포구)에 대포를 설치했어요. 그래서 적함 한가운데로 돌진해서 사방으로 대포를 쏘며 적의 대형을 무너뜨릴 수 있었지요!',
+          desc: '거북선은 앞뒤와 양옆으로 포를 쏠 수 있도록 만들었어요. 적의 대열에 가까이 다가가 여러 방향으로 공격하는 데 쓰였지요. 그림의 포문 개수는 이해를 돕기 위한 표현이에요.',
           descEn: 'With gunports on the front, back, and both sides, the Turtle Ship could fire cannons in every direction.',
-          fact: '멀리 날아가는 천자총통, 지자총통, 현자총통, 황자총통 같은 조선의 대포를 사용했어요.'
+          fact: '천자총통·지자총통·현자총통·황자총통 같은 조선의 화포를 사용했어요.'
         },
         oars: {
           num: 4,
@@ -1494,29 +1506,29 @@
           icon: '🚣',
           title: '바람 없이도 쌩쌩 「튼튼한 노」',
           titleEn: 'Sturdy Oars (Fast Mobility)',
-          desc: '바다에 바람이 불지 않아도 거북선은 문제없었어요! 양옆에 달린 튼튼한 노를 수군들이 힘을 합쳐 저으면, 원하는 방향으로 아주 빠르고 힘차게 나아갈 수 있었답니다.',
-          descEn: 'Even without wind, crews rowed strong oars together to move fast and maneuver quickly.',
+          desc: '노는 바람에만 기대지 않고 배를 움직이는 데 쓰였어요. 수군들이 양쪽 노를 함께 조절하면 나아가거나 방향을 바꿀 수 있었지요. 물살과 사람들의 힘도 움직임에 영향을 주었어요.',
+          descEn: 'Oars let crews move without relying only on wind. Coordinating both sides helped them steer; currents and rowing effort also affected movement.',
           fact: '양쪽 노가 엇갈리지 않도록 한 사람 한 사람이 구호에 맞춰 호흡을 맞추는 것이 중요했어요!'
         },
         hull: {
           num: 5,
           short: '소나무 선체',
           icon: '🪵',
-          title: '제자리 빙글! 「소나무 평저선」',
+          title: '바닥이 평평한 「소나무 선체」',
           titleEn: 'Flat-Bottomed Pine Wood Hull',
-          desc: '거북선은 굵고 단단한 한국 소나무로 만들었고, 배 밑바닥이 평평한 「평저선」이에요. 뾰족한 적선보다 물 위에서 훨씬 안정적이고, 좁은 바다에서도 제자리에서 빙글 방향을 바꾸기 쉬웠답니다.',
-          descEn: 'Built with thick pine wood and a flat bottom, it stayed steady while firing cannons and could turn sharply in narrow seas.',
-          fact: '대포를 쏠 때 배가 흔들리지 않는 것도 튼튼하고 평평한 밑바닥 덕분이에요!'
+          desc: '거북선은 소나무를 쓰는 전통 배 건조 기술과 바닥이 평평한 판옥선 구조를 바탕으로 만들었어요. 평저 구조는 얕은 연안과 선회에 도움이 되었어요. 실제 회전은 노 젓기, 배의 크기, 물살에도 달려 있답니다.',
+          descEn: 'The turtle ship drew on pine-built, flat-bottomed panokseon construction. Turning also depended on rowing, hull size and currents.',
+          fact: '「바다 실험실」에서 배 바닥 모양과 회전을 비교해 보세요. 일본 군선도 종류와 크기가 다양했어요.'
         },
         interior: {
           num: 6,
-          short: '2층 내부',
+          short: '내부 공간',
           icon: '🏠',
-          title: '알차게 나눈 「2층 내부 구조」',
-          titleEn: 'Two-Story Interior Decks',
-          desc: '거북선 안쪽은 1층과 2층으로 똑똑하게 나뉘어 있어요. 1층에서는 노를 젓고 식량과 무기를 보관하며 쉬었고, 2층에서는 대포를 쏘고 적과 싸웠어요. 사다리로 두 층을 오갔답니다!',
-          descEn: 'Deck 1 was for rowing, resting, and storing supplies; Deck 2 was the battle deck for cannons and soldiers.',
-          fact: '투시 모드가 자동으로 켜졌어요! 거북선 안쪽 1층과 2층의 모습을 자세히 살펴보세요.'
+          title: '함께 일하는 「내부 공간」',
+          titleEn: 'Interior Spaces — An Educational Reconstruction',
+          desc: '배 안에서는 노를 젓고, 포를 다루고, 물자를 보관하는 등 여러 일을 했어요. 거북선의 정확한 내부 층수와 배치를 두고는 연구자들의 의견이 달라요. 이 그림은 공간의 쓰임을 보여 주는 학습용 재구성이에요.',
+          descEn: 'The crew needed spaces for rowing, weapons and supplies. The number and arrangement of decks remain debated. This cutaway is an educational reconstruction.',
+          fact: '투시 모드가 켜졌어요! 사람이 어디에서 무슨 일을 하는지 찾아보세요. 층별 배치를 확정한 설계도는 아니에요.'
         }
       };
 
@@ -1586,7 +1598,7 @@
         step3: {
           badge: '3단계: 일제 포격 · 대승리!',
           title: '한산도 대첩 대승리!',
-          desc: '사방에서 날아온 조선 수군의 대포에 적함들이 혼비백산하여 흩어졌어요! 이순신 장군의 뛰어난 지혜와 수군들의 협동심으로 바다를 지켜냈답니다.',
+          desc: '조선 수군이 여러 방향에서 쏜 포탄에 적함들이 혼비백산하여 흩어졌어요! 이순신 장군의 뛰어난 지혜와 수군들의 협동심으로 바다를 지켜냈답니다.',
           en: 'Cannon fire from every direction overwhelmed the enemy fleet! Admiral Yi’s brilliance secured Korea’s seas.',
           joseon: [
             { x: 175, y: 218, r: 80 },
@@ -1625,35 +1637,35 @@
           questionEn: 'True or False: Iron spikes were placed on the Turtle Ship’s roof to stop enemies from boarding.',
           options: ['O (맞아요!)', 'X (아니에요!)'],
           answer: 0,
-          explanation: '맞아요(O)! 단단한 지붕과 뾰족한 쇠못 덕분에 적군이 거북선 위로 뛰어내려 칼싸움을 걸지 못했어요.',
+          explanation: '맞아요(O)! 덮개와 뾰족한 쇠못은 적군이 배에 올라오는 것을 막는 데 도움이 됐어요.',
           explanationEn: 'True! The curved roof and sharp spikes protected the crew from enemy boarding attacks.'
         },
         {
           type: '객관식',
-          question: '3. 거북선 맨 앞의 「용머리」에서는 적을 놀라게 하고 우리 배를 숨기기 위해 무엇을 뿜어냈을까요?',
-          questionEn: 'What came out of the Turtle Ship’s dragon head to scare enemies and hide the ship?',
-          options: ['시원한 바닷물', '유황 연기와 대포', '비눗방울', '종이비행기'],
+          question: '3. 임진왜란 때의 기록에 따르면 거북선의 용머리 입에서 무엇을 쏠 수 있었을까요?',
+          questionEn: 'According to wartime records, what could be fired through the dragon head?',
+          options: ['시원한 바닷물', '대포', '비눗방울', '종이비행기'],
           answer: 1,
-          explanation: '정답은 「유황 연기와 대포」예요! 용 입속에서 대포를 쏘고 매캐한 연기를 뿜어 적군을 크게 당황하게 만들었어요.',
-          explanationEn: 'The dragon head fired cannons and blew thick sulfur smoke to intimidate enemies.'
+          explanation: '정답은 「대포」예요! 임진왜란 때의 보고에는 용머리 입에서 포를 쏘았다고 나와요. 연기를 내보내는 모습은 후대의 거북선 설명과 구분해요.',
+          explanationEn: 'Wartime reports describe cannon fire through the head. Smoke-producing heads belong to later descriptions.'
         },
         {
           type: '객관식',
-          question: '4. "신에게는 아직 12척의 배가 남아 있사옵니다."라는 말과 함께 133척의 적함을 물리친 해전은 어디일까요?',
-          questionEn: 'In which battle did Admiral Yi defeat 133 enemy ships with only 12 ships?',
+          question: '4. 전투 전 보고에는 12척, 실제 전투 때는 13척의 전선으로 설명되는 해전은 무엇일까요?',
+          questionEn: 'Which battle involved thirteen Korean warships after an earlier report of twelve?',
           options: ['명량 해전', '남산 전투', '한강 전투', '백두산 해전'],
           answer: 0,
-          explanation: '정답은 「명량 해전」이에요! 물살이 매우 세찬 울돌목 바다의 특징을 지혜롭게 활용해 기적 같은 승리를 거두었어요.',
-          explanationEn: 'The Battle of Myeongnyang took place at the Uldolmok Strait with fast swirling currents.'
+          explanation: '「명량해전」이에요! 12척은 전투 전 보고의 수, 13척은 전투 당시 전선 수로 구분해요. 133척은 맞서 싸운 일본 전선 규모로, 모두 침몰했다는 뜻은 아니에요.',
+          explanationEn: 'Myeongnyang: twelve in the earlier report, thirteen Korean warships at the battle. The reported 133 Japanese vessels were the opposing battle force, not a count of ships sunk.'
         },
         {
           type: 'OX 퀴즈',
-          question: '5. 이순신 장군이 전쟁 중 7년 동안 매일 날씨와 전쟁 이야기, 백성과 어머니를 향한 마음을 기록한 책은 『난중일기』이다.',
-          questionEn: 'True or False: Nanjung Ilgi is the diary Admiral Yi wrote daily for 7 years during the war.',
+          question: '5. 이순신 장군이 1592년부터 1598년까지 전쟁과 일상, 가족에 대한 마음을 기록한 책은 『난중일기』이다.',
+          questionEn: 'True or False: Nanjung Ilgi records Yi’s wartime experiences, daily life and family from 1592 to 1598.',
           options: ['O (맞아요!)', 'X (아니에요!)'],
           answer: 0,
           explanation: '맞아요(O)! 『난중일기』는 오늘날 세계에서도 그 가치를 인정받은 소중한 유네스코 세계기록유산이에요.',
-          explanationEn: 'True! Nanjung Ilgi is recognized as a UNESCO Memory of the World treasure.'
+          explanationEn: 'True! Nanjung Ilgi is recognised on UNESCO’s Memory of the World Register.'
         }
       ];
 
@@ -1677,18 +1689,24 @@
        * --------------------------------------------------------- */
       function initHeaderControls() {
         const tabs = document.querySelectorAll('.nav-tab');
-        const panels = {
-          story: document.getElementById('panel-story'),
-          ship: document.getElementById('panel-ship'),
-          battle: document.getElementById('panel-battle'),
-          quiz: document.getElementById('panel-quiz')
-        };
+        const panels = Object.fromEntries(Array.from(document.querySelectorAll('.tab-panel')).map(panel => [panel.id.replace('panel-', ''), panel]));
+        tabs.forEach(btn => {
+          btn.id = `nav-${btn.dataset.tab}`;
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-controls', `panel-${btn.dataset.tab}`);
+          const panel = panels[btn.dataset.tab];
+          panel.setAttribute('role', 'tabpanel');
+          panel.setAttribute('aria-labelledby', btn.id);
+        });
 
         function setTab(tabName) {
+          if (!panels[tabName]) return;
           state.activeTab = tabName;
           tabs.forEach(btn => {
             const isTarget = btn.dataset.tab === tabName;
             btn.classList.toggle('active', isTarget);
+            btn.setAttribute('aria-selected', String(isTarget));
+            btn.tabIndex = isTarget ? 0 : -1;
             if (isTarget) {
               btn.classList.add('bg-sand', 'text-navy', 'shadow-sm');
               btn.classList.remove('text-sand/85', 'hover:bg-white/10');
@@ -1700,6 +1718,7 @@
 
           Object.keys(panels).forEach(key => {
             panels[key].classList.toggle('active', key === tabName);
+            panels[key].hidden = key !== tabName;
           });
         }
 
@@ -1708,6 +1727,17 @@
             SoundEngine.click();
             setTab(btn.dataset.tab);
           });
+        });
+
+        document.querySelector('.museum-nav').addEventListener('keydown', event => {
+          const buttons = Array.from(tabs);
+          const index = buttons.indexOf(document.activeElement);
+          if (index < 0 || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length;
+          setTab(buttons[next].dataset.tab);
+          buttons[next].focus();
+          buttons[next].scrollIntoView({ block: 'nearest', inline: 'nearest' });
         });
 
         // 초기 스타일 적용
@@ -1868,7 +1898,7 @@
             dragonTimer = setTimeout(() => {
               dragonFx.classList.add('opacity-0');
               dragonFx.classList.remove('dragon-smoke-active');
-            }, 3400);
+            }, 750);
           } else {
             isNew ? SoundEngine.discover() : SoundEngine.click();
           }
@@ -1957,6 +1987,8 @@
         const wingGuide = document.getElementById('wing-guide-layer');
         const fxLayer = document.getElementById('cannon-fx-layer');
         const victoryBanner = document.getElementById('battle-victory-banner');
+        let battleTimers = [];
+        const scheduleBattle = (action, delay) => { battleTimers.push(setTimeout(action, delay)); };
 
         function applyFleetPositions(stageKey) {
           const data = BATTLE_POSITIONS[stageKey];
@@ -2005,7 +2037,7 @@
             const target = eShips[i % eShips.length];
             const delay = i * 95;
 
-            setTimeout(() => {
+            scheduleBattle(() => {
               if (i % 2 === 0) SoundEngine.cannon();
 
               // 포탄 궤적 선 (부드러운 곡선)
@@ -2044,13 +2076,15 @@
           });
 
           // 포격 후 적함 흐트러짐 및 승리 팡파르
-          setTimeout(() => {
+          scheduleBattle(() => {
             applyFleetPositions('step3');
             SoundEngine.fanfare();
           }, 950);
         }
 
         function resetBattle() {
+          battleTimers.forEach(clearTimeout);
+          battleTimers = [];
           fxLayer.innerHTML = '';
           applyFleetPositions('init');
           setButtonVisual(btn1, 'active');
@@ -2166,7 +2200,7 @@
 
           nextBtn.textContent = (state.quizIndex === QUIZ_DATA.length - 1)
             ? '🏅 명예 임명장 받기'
-            : '다음 문제 →';
+            : '다음 문제';
         }
 
         function spawnConfetti() {
@@ -2250,4 +2284,3 @@
   </script>
 </body>
 </html>
-```

@@ -1,0 +1,236 @@
+/* Student work: local drafts and dependency-free PNG exports. */
+#panel-journal {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.journal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  align-items: start;
+  gap: 1rem;
+  width: 100%;
+  padding-bottom: .5rem;
+}
+.journal-card {
+  min-width: 0;
+  padding: 1.25rem;
+  background: #fffdf9;
+  border: 1px solid #d9d2c3;
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px -4px rgb(124 88 60 / 10%);
+}
+.journal-card h2,
+.journal-preview h3 {
+  margin: 0 0 .45rem;
+  color: #1e3a5f;
+  font-family: 'Gowun Batang', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.journal-intro {
+  color: #584b3e;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0 0 1rem;
+}
+.journal-note,
+.export-hint {
+  color: #625343;
+  font-size: .875rem;
+  line-height: 1.65;
+}
+.journal-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+}
+.journal-field { display: block; margin-bottom: 1rem; }
+.journal-field > span {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e3a5f;
+  margin-bottom: .35rem;
+}
+.journal-field input,
+.journal-field select,
+.journal-field textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #bfb39e;
+  border-radius: .6rem;
+  background: #fff;
+  color: #242a30;
+  padding: .7rem .8rem;
+  font: inherit;
+  font-size: 1rem;
+  min-height: 44px;
+}
+.journal-field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='%231e3a5f' stroke-width='2'/%3E%3C/svg%3E");
+  background-position: right .85rem center;
+  background-repeat: no-repeat;
+  padding-right: 2.5rem;
+}
+.journal-field textarea { min-height: 12rem; resize: vertical; line-height: 1.8; }
+.journal-field :focus-visible,
+.export-button:focus-visible,
+.export-dialog a:focus-visible {
+  outline: 3px solid #3a7d7c;
+  outline-offset: 3px;
+}
+.journal-field [aria-invalid="true"] { border-color: #b73e2d; }
+.journal-prompt {
+  padding: .8rem 1rem;
+  border-left: 3px solid #3a7d7c;
+  border-radius: .35rem;
+  background: #edf4f0;
+  margin-bottom: 1rem;
+  color: #245957;
+  font-size: .95rem;
+  line-height: 1.7;
+}
+.journal-caption-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem;
+  margin: -.6rem 0 .8rem;
+}
+.journal-preview {
+  position: sticky;
+  top: 0;
+  border: 2px solid #c19249;
+  background: #fffdf9;
+  box-shadow: inset 0 0 0 5px #fffdf9, inset 0 0 0 6px #e5d6ba;
+  padding: 1.5rem;
+  min-height: 28rem;
+}
+.journal-preview-kicker {
+  margin: 0 0 .75rem;
+  color: #3a7d7c;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.journal-preview-meta {
+  padding: .7rem 0;
+  border-bottom: 1px solid #e8e2d5;
+  color: #6b513d;
+  font-size: .9rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.journal-preview-body {
+  min-height: 15rem;
+  padding: 1rem 0;
+  font-family: 'Gowun Batang', serif;
+  font-size: 1.05rem;
+  line-height: 2;
+  color: #242a30;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.journal-preview-body.is-empty { color: #766958; }
+.journal-preview-footer {
+  padding-top: .75rem;
+  border-top: 1px solid #e8e2d5;
+  color: #3a7d7c;
+  font-size: .875rem;
+}
+.export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+}
+.export-button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid #1e3a5f;
+  border-radius: .65rem;
+  padding: .65rem 1rem;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fffdf9;
+  background: #1e3a5f;
+  cursor: pointer;
+  text-decoration: none;
+}
+.export-button:hover { background: #294d79; }
+.export-button.secondary {
+  color: #1e3a5f;
+  border-color: #b7aa95;
+  background: #fffdf9;
+}
+.export-button.secondary:hover { background: #f1ebe0; }
+.export-button:disabled { opacity: .5; cursor: default; }
+.export-status { min-height: 1.5em; font-size: .9rem; line-height: 1.6; margin: .5rem 0 0; color: #245957; }
+.export-status.is-error { color: #a63123; }
+.certificate-export {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  text-align: center;
+  flex-shrink: 0;
+}
+.certificate-export .export-actions { justify-content: center; }
+#quiz-result-view {
+  overflow-y: auto;
+  justify-content: flex-start;
+  padding: .2rem .3rem 1rem;
+}
+#quiz-result-view > .certificate-frame { flex-shrink: 0; }
+#quiz-result-view > div:last-child { flex-wrap: wrap; justify-content: center; flex-shrink: 0; }
+.export-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(46rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  margin: auto;
+  border: 1px solid #c19249;
+  border-radius: 1rem;
+  color: #242a30;
+  background: #fffdf9;
+  overflow-y: auto;
+  box-shadow: 0 1rem 4rem #10223866;
+}
+.export-dialog:not([open]) { display: none; }
+.export-dialog::backdrop { background: #102238b0; }
+.export-dialog.export-dialog-fallback { z-index: 100; }
+.export-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: 1rem;
+  border-bottom: 1px solid #e8e2d5;
+}
+.export-dialog h2 { font-size: 1.2rem; font-weight: 700; color: #1e3a5f; margin: 0; }
+.export-dialog-content { padding: 1rem; }
+.export-dialog-content p { margin: 0 0 .75rem; }
+.export-page-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .8rem 0; }
+.export-page-controls[hidden] { display: none; }
+.export-page-count { font-size: .9rem; color: #625343; }
+.export-image-box { padding: .5rem; background: #e8e2d5; border-radius: .75rem; margin: 1rem 0; }
+.export-image-box img { width: 100%; height: auto; display: block; background: #fffdf9; }
+@media (max-width: 780px) {
+  .journal-layout { grid-template-columns: 1fr; }
+  .journal-preview { position: static; min-height: 20rem; }
+  .journal-card { padding: 1rem; }
+}
+@media (max-width: 420px) {
+  .journal-row { grid-template-columns: 1fr; gap: 0; }
+  .export-dialog-head { align-items: flex-start; }
+  .export-dialog-head .export-button { padding: .55rem .7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .export-button { transition: none; }
+}
