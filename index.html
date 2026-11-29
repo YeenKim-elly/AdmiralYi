@@ -1,0 +1,2253 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>이순신 장군과 거북선 | 한글학교 인터랙티브 역사관</title>
+
+  <!-- Google Fonts: Gowun Batang (제목/전통 감성) & Noto Sans KR (본문 가독성) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind 커스텀 디자인 토큰 설정 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hanji: '#F6F3EB',      // 따뜻한 한지 미색 배경
+            sand: '#FFFDF9',       // 은은한 모래빛 카드
+            ink: '#242A30',        // 부드러운 먹색 본문
+            navy: '#1E3A5F',       // 깊고 차분한 쪽빛 바다
+            celadon: '#3A7D7C',    // 청자빛 틸
+            wood: '#7C583C',       // 고목 브라운
+            brass: '#C19249',      // 은은한 황동 골드
+            dancheong: '#C44D3A',  // 절제된 단청 홍색
+            mist: '#E8E2D5',       // 은은한 테두리/구분선
+          },
+          fontFamily: {
+            serif: ['"Gowun Batang"', 'serif'],
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+          },
+          boxShadow: {
+            museum: '0 10px 30px -10px rgba(30, 58, 95, 0.14), 0 4px 12px -4px rgba(30, 58, 95, 0.08)',
+            card: '0 4px 16px -4px rgba(124, 88, 60, 0.10)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 기본 터치 최적화 및 한지 질감 느낌 */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #E9E4D8;
+      color: #242A30;
+      margin: 0;
+      padding: 0;
+      touch-action: manipulation;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(58, 125, 124, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(193, 146, 73, 0.08) 0%, transparent 45%);
+    }
+
+    /* 16:9 태블릿 가로 및 데스크톱 전시관 프레임 최적화 */
+    #app-stage {
+      width: 100%;
+      min-height: 100vh;
+      background-color: #F6F3EB;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    @media (min-width: 960px) and (min-aspect-ratio: 4/3) {
+      body {
+        height: 100vh;
+        width: 100vw;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+      }
+
+      #app-stage {
+        /* 어떤 화면 크기에서도 16:9 비율을 유지하며 스크롤 없이 화면에 꽉 차게 배치 */
+        width: min(calc(100vw - 24px), calc((100vh - 24px) * 16 / 9));
+        height: min(calc(100vh - 24px), calc((100vw - 24px) * 9 / 16));
+        min-height: unset;
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid rgba(124, 88, 60, 0.18);
+        box-shadow: 0 22px 60px -15px rgba(30, 58, 95, 0.24), 0 0 0 6px rgba(255, 253, 249, 0.6);
+      }
+    }
+
+    /* 미세한 스크롤바 스타일링 (필요할 때만 깔끔하게 표시) */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(124, 88, 60, 0.05);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(124, 88, 60, 0.25);
+      border-radius: 999px;
+    }
+
+    /* 화면 전환 페이드 애니메이션 */
+    .tab-panel {
+      display: none;
+      animation: fadeSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .tab-panel.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 은은한 파도 일렁임 애니메이션 */
+    @keyframes waveDrift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-18px); }
+    }
+    @keyframes waveDriftReverse {
+      0%, 100% { transform: translateX(-14px); }
+      50% { transform: translateX(6px); }
+    }
+    .wave-slow {
+      animation: waveDrift 7s ease-in-out infinite;
+    }
+    .wave-mid {
+      animation: waveDriftReverse 5.5s ease-in-out infinite;
+    }
+
+    /* 거북선 부드러운 출렁임 & 노 젓기 */
+    @keyframes shipFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(-0.6deg); }
+    }
+    .ship-float {
+      animation: shipFloat 4.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes oarRow {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(12deg); }
+    }
+    .oar-anim {
+      animation: oarRow 2.6s ease-in-out infinite;
+    }
+
+    /* 거북선 핫스팟 반짝임 효과 */
+    @keyframes hotspotPulse {
+      0% { transform: scale(1); opacity: 0.75; }
+      70% { transform: scale(1.75); opacity: 0; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+    .hotspot-ring {
+      animation: hotspotPulse 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    /* 용머리 연기 & 화염 연출 */
+    @keyframes smokeRise {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 0.9; }
+      100% { transform: translate(-55px, -28px) scale(2.1); opacity: 0; }
+    }
+    .dragon-smoke-active .smoke-puff-1 {
+      animation: smokeRise 1.3s ease-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .dragon-smoke-active .smoke-puff-2 {
+      animation: smokeRise 1.3s ease-out 0.35s infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .dragon-smoke-active .smoke-puff-3 {
+      animation: smokeRise 1.3s ease-out 0.7s infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(0.95); opacity: 0.95; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+    .dragon-smoke-active .dragon-flame {
+      animation: flameFlicker 0.28s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: right center;
+    }
+
+    /* 거북선 투시 모드 부드러운 전환 */
+    .ship-exterior-cover {
+      transition: opacity 0.65s ease;
+    }
+    .ship-xray-interior {
+      transition: opacity 0.65s ease;
+    }
+    .xray-on .ship-exterior-cover {
+      opacity: 0.16;
+    }
+    .xray-on .ship-xray-interior {
+      opacity: 1;
+    }
+    .xray-off .ship-xray-interior {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 거북선 선택된 부위 강조 글로우 */
+    .part-highlight {
+      filter: drop-shadow(0 0 8px rgba(196, 77, 58, 0.75));
+      transition: all 0.35s ease;
+    }
+
+    /* 학익진 함선 부드러운 이동 */
+    .fleet-ship {
+      transition: transform 1.5s cubic-bezier(0.28, 0.82, 0.32, 1);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    /* 포탄 및 물보라 효과 */
+    @keyframes splashPop {
+      0% { transform: scale(0.2); opacity: 0.95; }
+      65% { transform: scale(1.3); opacity: 0.8; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+    .splash-ring {
+      animation: splashPop 0.9s ease-out forwards;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    /* 영어 보조 설명 표시 제어 (기본 숨김) */
+    .en-gloss {
+      display: none;
+    }
+    body.show-english .en-gloss {
+      display: inline-block;
+    }
+    body.show-english .en-gloss-block {
+      display: block;
+    }
+    .en-gloss-block {
+      display: none;
+    }
+
+    /* 전통 문양 장식 테두리 (임명장용) */
+    .certificate-frame {
+      background:
+        radial-gradient(circle at top left, rgba(193, 146, 73, 0.14), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(58, 125, 124, 0.12), transparent 35%),
+        #FFFDF9;
+      border: 2px solid #C19249;
+      box-shadow: inset 0 0 0 5px #FFFDF9, inset 0 0 0 6.5px rgba(193, 146, 73, 0.45);
+    }
+
+    /* 축하 꽃가루 */
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(280px) rotate(360deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      animation: confettiFall 2.4s ease-out forwards;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 메인 16:9 전시관 스테이지 (모바일에서는 유연한 세로 레이아웃으로 자동 전환) -->
+  <div id="app-stage">
+
+    <!-- 상단 헤더 & 내비게이션 바 -->
+    <header class="bg-navy text-sand px-3 py-2.5 sm:px-5 sm:py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5 shrink-0 z-30 shadow-sm border-b-2 border-brass/50">
+      <!-- 좌측 타이틀 로고 -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-brass/20 border border-brass/60 flex items-center justify-center shrink-0">
+          <!-- 미니 거북선/바다 엠블럼 SVG -->
+          <svg class="w-6 h-6 text-brass" viewBox="0 0 36 36" fill="none">
+            <path d="M5 24C9 21 13 21 18 24C23 27 27 27 31 24" stroke="#E5C07B" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M8 20H28L25 13C23 10.5 13 10.5 11 13L8 20Z" fill="#C19249" fill-opacity="0.35" stroke="#F6F3EB" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 17L5 14L7 12" stroke="#F6F3EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="15" cy="16" r="1.1" fill="#F6F3EB"/>
+            <circle cx="21" cy="16" r="1.1" fill="#F6F3EB"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif font-bold text-base sm:text-lg lg:text-xl tracking-tight leading-tight text-sand">
+            이순신 장군과 거북선
+          </h1>
+          <p class="text-[11px] sm:text-xs text-sand/75 leading-tight">
+            한글학교 초4 인터랙티브 역사 탐험관
+            <span class="en-gloss text-brass ml-1">• Admiral Yi &amp; Turtle Ship</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 중앙 4개 학습 섹션 탭 (태블릿/데스크톱 상단 배치) -->
+      <nav aria-label="학습 메뉴" class="order-3 lg:order-2 w-full lg:w-auto grid grid-cols-4 lg:flex items-center gap-1.5 bg-black/20 p-1 rounded-xl">
+        <button data-tab="story" class="nav-tab active flex flex-col sm:flex-row items-center justify-center gap-1 px-2 py-2 lg:px-3.5 lg:py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer">
+          <span class="text-sm sm:text-base">📜</span>
+          <span class="truncate">장군 이야기</span>
+        </button>
+        <button data-tab="ship" class="nav-tab flex flex-col sm:flex-row items-center justify-center gap-1 px-2 py-2 lg:px-3.5 lg:py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer">
+          <span class="text-sm sm:text-base">🐢</span>
+          <span class="truncate">거북선 탐험</span>
+        </button>
+        <button data-tab="battle" class="nav-tab flex flex-col sm:flex-row items-center justify-center gap-1 px-2 py-2 lg:px-3.5 lg:py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer">
+          <span class="text-sm sm:text-base">⚓</span>
+          <span class="truncate">학익진 작전</span>
+        </button>
+        <button data-tab="quiz" class="nav-tab flex flex-col sm:flex-row items-center justify-center gap-1 px-2 py-2 lg:px-3.5 lg:py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer">
+          <span class="text-sm sm:text-base">🏅</span>
+          <span class="truncate">수군 퀴즈</span>
+        </button>
+      </nav>
+
+      <!-- 우측 교사용 보조 기능 (쉬운 영어 뜻 보기 & 효과음 토글) -->
+      <div class="order-2 lg:order-3 flex items-center gap-1.5 shrink-0">
+        <button id="toggle-english-btn" type="button" aria-pressed="false"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-sand/30 bg-sand/10 hover:bg-sand/20 text-sand transition-all cursor-pointer"
+          title="한국어 낱말이 낯선 학생들을 위해 쉬운 영어 뜻을 함께 보여줍니다">
+          <span class="w-2 h-2 rounded-full bg-sand/50 transition-colors" id="en-dot"></span>
+          <span>영어 뜻</span>
+          <span id="en-status" class="px-1.5 py-0.5 rounded text-[10px] bg-black/25">OFF</span>
+        </button>
+
+        <button id="toggle-sound-btn" type="button" aria-pressed="true"
+          class="w-9 h-9 rounded-lg border border-sand/30 bg-sand/10 hover:bg-sand/20 flex items-center justify-center text-sand transition-all cursor-pointer"
+          title="효과음 켜기/끄기">
+          <span id="sound-icon" class="text-base">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="flex-1 min-h-0 relative overflow-y-auto lg:overflow-hidden p-3 sm:p-4 lg:p-5 flex flex-col">
+
+      <!-- ========================================================= -->
+      <!-- 탭 1: 이순신 장군 이야기 (인터랙티브 타임라인 & 핵심 어휘) -->
+      <!-- ========================================================= -->
+      <section id="panel-story" class="tab-panel active flex-1 min-h-0 flex-col lg:flex-row gap-4 h-full">
+        <!-- 좌측: 5단계 타임라인 선택 메뉴 -->
+        <div class="w-full lg:w-[34%] flex flex-col gap-2 shrink-0 min-h-0">
+          <div class="flex items-center justify-between px-1">
+            <div>
+              <h2 class="font-serif font-bold text-lg sm:text-xl text-navy">이순신 장군의 발자취</h2>
+              <p class="text-xs text-wood">단계를 눌러 이야기를 들어보세요 <span class="en-gloss text-celadon">• Tap each chapter</span></p>
+            </div>
+            <span id="story-step-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-navy/10 text-navy">1 / 5</span>
+          </div>
+
+          <div id="timeline-list" class="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible lg:overflow-y-auto pb-1 lg:pb-0 custom-scroll flex-1">
+            <!-- JS에서 5단계 타임라인 버튼 생성 -->
+          </div>
+        </div>
+
+        <!-- 우측: 상세 삽화 + 설명 + 오늘의 핵심 낱말 -->
+        <div class="flex-1 min-h-0 bg-sand rounded-2xl border border-mist shadow-card p-4 sm:p-5 flex flex-col gap-3.5 overflow-y-auto custom-scroll">
+          <!-- 상단 삽화 & 제목 영역 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center shrink-0">
+            <!-- 커스텀 SVG 삽화 컨테이너 -->
+            <div id="story-svg-box" class="md:col-span-5 aspect-[16/10] md:aspect-[4/3] rounded-xl overflow-hidden border border-mist bg-hanji relative shadow-inner flex items-center justify-center">
+              <!-- JS로 단계별 맞춤 SVG 삽입 -->
+            </div>
+
+            <!-- 제목, 시대 배경, 명언 -->
+            <div class="md:col-span-7 flex flex-col justify-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="story-era" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-celadon/15 text-celadon"></span>
+                <span id="story-era-en" class="en-gloss text-xs font-medium text-wood/80"></span>
+              </div>
+              <h3 id="story-title" class="font-serif font-bold text-xl sm:text-2xl lg:text-[26px] text-navy leading-snug"></h3>
+              <p id="story-title-en" class="en-gloss-block text-xs sm:text-sm font-semibold text-celadon -mt-1"></p>
+
+              <blockquote id="story-quote" class="mt-1 pl-3 border-l-4 border-brass bg-hanji/80 py-2 pr-3 rounded-r-xl text-sm sm:text-[15px] font-serif text-wood italic">
+              </blockquote>
+            </div>
+          </div>
+
+          <!-- 초4 눈높이 이야기 본문 -->
+          <div class="bg-hanji/60 rounded-xl p-3.5 sm:p-4 border border-mist/80">
+            <p id="story-body" class="text-[15px] sm:text-base leading-relaxed text-ink font-medium"></p>
+            <p id="story-body-en" class="en-gloss-block mt-2 pt-2 border-t border-mist text-xs sm:text-sm text-wood leading-relaxed"></p>
+          </div>
+
+          <!-- 한글학교 학생을 위한 [오늘의 핵심 낱말] 박스 -->
+          <div class="mt-auto bg-gradient-to-r from-navy/[0.04] to-celadon/[0.08] rounded-xl p-3.5 border border-celadon/25">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded-md bg-celadon text-sand text-xs font-bold">오늘의 핵심 낱말</span>
+              <span class="en-gloss text-xs font-semibold text-celadon">Key Korean Vocabulary</span>
+            </div>
+            <div id="story-vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- JS로 핵심 낱말 카드 2개 생성 -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================================= -->
+      <!-- 탭 2: 거북선 비밀 탐험 (인터랙티브 SVG 단면도/외형 탐험) -->
+      <!-- ========================================================= -->
+      <section id="panel-ship" class="tab-panel flex-1 min-h-0 flex-col lg:flex-row gap-4 h-full">
+        <!-- 좌측: 인터랙티브 거북선 SVG 무대 -->
+        <div class="w-full lg:w-[63%] flex flex-col bg-sand rounded-2xl border border-mist shadow-card overflow-hidden relative min-h-[300px] lg:min-h-0">
+          <!-- 상단 컨트롤 바 -->
+          <div class="px-4 py-2.5 bg-hanji/90 border-b border-mist flex flex-wrap items-center justify-between gap-2 z-10">
+            <div class="flex items-center gap-2">
+              <h2 class="font-serif font-bold text-base sm:text-lg text-navy">거북선 비밀 탐험</h2>
+              <span id="ship-progress-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brass/20 text-wood border border-brass/40">
+                발견한 비밀 0 / 6
+              </span>
+            </div>
+
+            <!-- 투시 모드 토글 버튼 -->
+            <button id="toggle-xray-btn" type="button" aria-pressed="false"
+              class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-navy text-sand hover:bg-navy/90 transition-all shadow-sm cursor-pointer">
+              <span id="xray-icon">🔍</span>
+              <span id="xray-label">투시 모드 (안쪽 보기)</span>
+            </button>
+          </div>
+
+          <!-- 거북선 SVG 캔버스 -->
+          <div id="ship-svg-stage" class="flex-1 relative flex items-center justify-center overflow-hidden xray-off select-none"
+            style="background: linear-gradient(180deg, #EBF2F4 0%, #D9E8EC 55%, #2B547E 55%, #1E3A5F 100%);">
+
+            <!-- 마스터 축하 토스트 배너 (6개 모두 발견 시 표시) -->
+            <div id="ship-master-banner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 bg-sand/95 border-2 border-brass px-4 py-2 rounded-full shadow-museum flex items-center gap-2 animate-bounce">
+              <span class="text-lg">🏆</span>
+              <span class="font-serif font-bold text-sm text-navy">거북선 구조 마스터! 6가지 비밀을 모두 찾았어요!</span>
+            </div>
+
+            <!-- 정교한 커스텀 인라인 SVG 거북선 -->
+            <svg id="turtle-ship-svg" viewBox="0 0 760 440" class="w-full h-full max-h-[460px] object-contain" role="img" aria-label="거북선 인터랙티브 그림">
+              <defs>
+                <!-- 하늘 및 구름 그라데이션 -->
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F2EFE6"/>
+                  <stop offset="100%" stop-color="#D7E6E8"/>
+                </linearGradient>
+                <!-- 바다 그라데이션 -->
+                <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#356A78"/>
+                  <stop offset="45%" stop-color="#22496B"/>
+                  <stop offset="100%" stop-color="#17314F"/>
+                </linearGradient>
+                <!-- 소나무 선체 목재 그라데이션 -->
+                <linearGradient id="woodHull" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#A67A53"/>
+                  <stop offset="55%" stop-color="#7C583C"/>
+                  <stop offset="100%" stop-color="#533824"/>
+                </linearGradient>
+                <!-- 등껍질 덮개 그라데이션 -->
+                <linearGradient id="shellGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6B7A72"/>
+                  <stop offset="50%" stop-color="#4B5B58"/>
+                  <stop offset="100%" stop-color="#364444"/>
+                </linearGradient>
+                <!-- 황동/금빛 용머리 그라데이션 -->
+                <linearGradient id="dragonGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#DFB86C"/>
+                  <stop offset="55%" stop-color="#B9873C"/>
+                  <stop offset="100%" stop-color="#7E5623"/>
+                </linearGradient>
+                <!-- 내부 나무 배경 -->
+                <linearGradient id="interiorBg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3A281A"/>
+                  <stop offset="100%" stop-color="#24170E"/>
+                </linearGradient>
+                <!-- 육각형 거북 등껍질 패턴 -->
+                <pattern id="hexShell" width="28" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M14 0 L28 6 L28 18 L14 24 L0 18 L0 6 Z" fill="none" stroke="#8C9E96" stroke-width="1.2" opacity="0.45"/>
+                </pattern>
+              </defs>
+
+              <!-- 배경 하늘 & 원경 산/해 -->
+              <rect x="0" y="0" width="760" height="280" fill="url(#skyGrad)"/>
+              <circle cx="635" cy="78" r="34" fill="#F2D9A0" opacity="0.55"/>
+              <path d="M0 245 Q110 190 220 232 T460 225 T760 238 L760 280 L0 280 Z" fill="#B5CECE" opacity="0.55"/>
+              <path d="M480 250 Q580 198 675 235 T760 220 L760 280 L480 280 Z" fill="#8FB0B5" opacity="0.45"/>
+
+              <!-- 은은한 구름 -->
+              <g fill="#FFFDF9" opacity="0.72">
+                <path d="M85 78 Q98 62 118 68 Q132 54 152 68 Q166 68 168 80 Z"/>
+                <path d="M420 56 Q435 42 455 49 Q472 38 492 52 Q504 54 504 64 Z"/>
+              </g>
+
+              <!-- 뒷바다 물결 -->
+              <rect x="0" y="268" width="760" height="172" fill="url(#seaGrad)"/>
+              <g class="wave-slow" opacity="0.35">
+                <path d="M-40 282 Q10 270 60 282 T160 282 T260 282 T360 282 T460 282 T560 282 T660 282 T760 282 T860 282" fill="none" stroke="#9AC5C9" stroke-width="3"/>
+              </g>
+
+              <!-- ================= 거북선 본체 그룹 ================= -->
+              <g id="turtle-ship-body" class="ship-float">
+
+                <!-- 깃발 (조선 수군 '수(帥)' 깃발) -->
+                <g transform="translate(555, 88)">
+                  <line x1="0" y1="0" x2="0" y2="112" stroke="#5B3E28" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M2 8 Q34 2 62 14 Q36 28 62 42 Q32 48 2 44 Z" fill="#C44D3A" stroke="#7C2D20" stroke-width="1.5"/>
+                  <text x="18" y="32" fill="#F6F3EB" font-family="Gowun Batang, serif" font-weight="700" font-size="18">帥</text>
+                </g>
+
+                <!-- 꼬리 & 방향타 (선미) -->
+                <g id="part-tail">
+                  <path d="M588 228 L660 202 Q676 198 666 216 L628 248 L602 276 Z" fill="#6A4A31" stroke="#422C1C" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M624 252 L652 315 L632 320 L608 272 Z" fill="#4E3522" stroke="#362417" stroke-width="2"/>
+                </g>
+
+                <!-- [부위 5] 평저선 밑바닥 & 소나무 선체 기본 실루엣 -->
+                <g id="part-hull">
+                  <path d="M180 220 L595 220 L615 288 Q595 316 545 318 L235 318 Q190 315 170 284 Z"
+                    fill="url(#woodHull)" stroke="#422C1C" stroke-width="3" stroke-linejoin="round"/>
+                  <!-- 평평한 밑바닥 강조선 -->
+                  <path d="M225 314 L552 314" stroke="#E5C07B" stroke-width="3" stroke-dasharray="7 5" opacity="0.7"/>
+                </g>
+
+                <!-- ========== 투시 모드 내부 구조 (2층 갑판 단면) ========== -->
+                <g id="part-interior" class="ship-xray-interior">
+                  <!-- 내부 어두운 공간 -->
+                  <path d="M206 168 Q388 124 576 172 L592 285 Q575 304 542 306 L236 306 Q204 302 192 278 Z"
+                    fill="url(#interiorBg)" stroke="#C19249" stroke-width="2"/>
+
+                  <!-- 2층 바닥(갑판 경계선) -->
+                  <rect x="196" y="232" width="392" height="10" fill="#8E6440" stroke="#422C1C" stroke-width="1.5"/>
+
+                  <!-- 1층 (아래층): 노 젓는 수군 & 식량/무기 보관 -->
+                  <g opacity="0.95">
+                    <text x="220" y="256" fill="#E5C07B" font-size="11.5" font-weight="700">1층: 노 젓기 &amp; 휴식·창고</text>
+                    <!-- 보급 항아리 & 상자 -->
+                    <rect x="524" y="272" width="26" height="24" rx="3" fill="#9C724E" stroke="#422C1C"/>
+                    <ellipse cx="563" cy="285" rx="10" ry="12" fill="#7C583C" stroke="#422C1C"/>
+                    <!-- 노 젓는 수군 실루엣 4명 -->
+                    <g fill="#D8C3A5">
+                      <circle cx="268" cy="268" r="6"/><path d="M260 296 L263 276 L275 276 L280 296 Z"/>
+                      <circle cx="332" cy="268" r="6"/><path d="M324 296 L327 276 L339 276 L344 296 Z"/>
+                      <circle cx="396" cy="268" r="6"/><path d="M388 296 L391 276 L403 276 L408 296 Z"/>
+                      <circle cx="460" cy="268" r="6"/><path d="M452 296 L455 276 L467 276 L472 296 Z"/>
+                    </g>
+                    <!-- 1층에서 2층 올라가는 사다리 -->
+                    <g stroke="#C19249" stroke-width="2">
+                      <line x1="498" y1="226" x2="498" y2="300"/>
+                      <line x1="512" y1="226" x2="512" y2="300"/>
+                      <line x1="498" y1="244" x2="512" y2="244"/>
+                      <line x1="498" y1="262" x2="512" y2="262"/>
+                      <line x1="498" y1="280" x2="512" y2="280"/>
+                    </g>
+                  </g>
+
+                  <!-- 2층 (위층): 대포 & 전투 공간 -->
+                  <g opacity="0.95">
+                    <text x="224" y="182" fill="#F2D9A0" font-size="11.5" font-weight="700">2층: 대포 발사 &amp; 전투 갑판</text>
+                    <!-- 내부 대포 3문 -->
+                    <g transform="translate(262, 206)">
+                      <rect x="0" y="6" width="32" height="10" rx="3" fill="#46525A" stroke="#9AA8B0"/>
+                      <rect x="6" y="14" width="20" height="8" fill="#7C583C"/>
+                      <circle cx="10" cy="23" r="3.5" fill="#C19249"/>
+                      <circle cx="22" cy="23" r="3.5" fill="#C19249"/>
+                    </g>
+                    <g transform="translate(362, 206)">
+                      <rect x="0" y="6" width="32" height="10" rx="3" fill="#46525A" stroke="#9AA8B0"/>
+                      <rect x="6" y="14" width="20" height="8" fill="#7C583C"/>
+                      <circle cx="10" cy="23" r="3.5" fill="#C19249"/>
+                      <circle cx="22" cy="23" r="3.5" fill="#C19249"/>
+                    </g>
+                    <g transform="translate(462, 206)">
+                      <rect x="0" y="6" width="32" height="10" rx="3" fill="#46525A" stroke="#9AA8B0"/>
+                      <rect x="6" y="14" width="20" height="8" fill="#7C583C"/>
+                      <circle cx="10" cy="23" r="3.5" fill="#C19249"/>
+                      <circle cx="22" cy="23" r="3.5" fill="#C19249"/>
+                    </g>
+                    <!-- 전투 수군 -->
+                    <g fill="#E6D5B8">
+                      <circle cx="312" cy="204" r="6"/><path d="M304 231 L307 212 L318 212 L321 231 Z"/>
+                      <circle cx="412" cy="204" r="6"/><path d="M404 231 L407 212 L418 212 L421 231 Z"/>
+                    </g>
+                  </g>
+                </g>
+
+                <!-- ========== 외형 덮개 레이어 (투시 모드 시 반투명해짐) ========== -->
+                <g class="ship-exterior-cover">
+                  <!-- 선체 판자 무늬 -->
+                  <g stroke="#513622" stroke-width="1.5" opacity="0.65">
+                    <line x1="184" y1="242" x2="600" y2="242"/>
+                    <line x1="178" y1="264" x2="606" y2="264"/>
+                    <line x1="182" y1="286" x2="596" y2="286"/>
+                    <line x1="260" y1="220" x2="260" y2="316"/>
+                    <line x1="340" y1="220" x2="340" y2="316"/>
+                    <line x1="420" y1="220" x2="420" y2="316"/>
+                    <line x1="500" y1="220" x2="500" y2="316"/>
+                  </g>
+
+                  <!-- [부위 2] 쇠못 덮개 (거북 등껍질 지붕) -->
+                  <g id="part-roof">
+                    <path d="M188 220 Q208 138 390 132 Q572 138 594 220 Z" fill="url(#shellGrad)" stroke="#2F3B3A" stroke-width="3"/>
+                    <path d="M188 220 Q208 138 390 132 Q572 138 594 220 Z" fill="url(#hexShell)"/>
+                    <!-- 등껍질 중앙 장식 테두리 -->
+                    <path d="M196 206 Q390 186 586 206" fill="none" stroke="#C19249" stroke-width="2.5" opacity="0.7"/>
+                    <!-- 뾰족한 쇠못들 -->
+                    <g fill="#DCE3E2" stroke="#364444" stroke-width="1.2">
+                      <polygon points="242,157 248,136 254,154"/>
+                      <polygon points="282,146 289,124 295,144"/>
+                      <polygon points="328,139 334,116 341,137"/>
+                      <polygon points="376,134 383,111 390,134"/>
+                      <polygon points="424,136 431,114 438,138"/>
+                      <polygon points="470,144 478,123 484,147"/>
+                      <polygon points="514,156 524,137 528,160"/>
+                      <!-- 앞줄 쇠못 -->
+                      <polygon points="265,176 271,161 276,176"/>
+                      <polygon points="320,168 326,153 331,168"/>
+                      <polygon points="380,164 386,149 392,164"/>
+                      <polygon points="440,167 446,152 452,167"/>
+                      <polygon points="496,175 502,160 508,175"/>
+                    </g>
+                  </g>
+
+                  <!-- [부위 3] 사방 포구 (대포 구멍 & 포신) -->
+                  <g id="part-cannons">
+                    <!-- 6개의 측면 포구 -->
+                    <g fill="#231914" stroke="#C19249" stroke-width="2">
+                      <rect x="225" y="226" width="22" height="18" rx="4"/>
+                      <rect x="285" y="226" width="22" height="18" rx="4"/>
+                      <rect x="345" y="226" width="22" height="18" rx="4"/>
+                      <rect x="405" y="226" width="22" height="18" rx="4"/>
+                      <rect x="465" y="226" width="22" height="18" rx="4"/>
+                      <rect x="525" y="226" width="22" height="18" rx="4"/>
+                    </g>
+                    <!-- 밖으로 살짝 나온 대포 포구 -->
+                    <g fill="#3E4B52" stroke="#1E272C" stroke-width="1.2">
+                      <circle cx="236" cy="235" r="5.5"/>
+                      <circle cx="296" cy="235" r="5.5"/>
+                      <circle cx="356" cy="235" r="5.5"/>
+                      <circle cx="416" cy="235" r="5.5"/>
+                      <circle cx="476" cy="235" r="5.5"/>
+                      <circle cx="536" cy="235" r="5.5"/>
+                    </g>
+                  </g>
+                </g>
+
+                <!-- [부위 1] 위엄 있는 용머리 (항상 선명하게 유지) -->
+                <g id="part-dragon">
+                  <!-- 연기 & 불꽃 효과 그룹 (클릭 시 활성화) -->
+                  <g id="dragon-fx-group" class="opacity-0 transition-opacity duration-300">
+                    <!-- 화염 -->
+                    <path class="dragon-flame" d="M116 196 Q84 184 68 198 Q88 212 116 202 Z" fill="#E87A3E"/>
+                    <path class="dragon-flame" d="M116 197 Q94 191 84 198 Q96 205 116 200 Z" fill="#F9DC7F"/>
+                    <!-- 유황 연기 구름들 -->
+                    <circle class="smoke-puff-1" cx="95" cy="192" r="14" fill="#E2E5E4" opacity="0.85"/>
+                    <circle class="smoke-puff-2" cx="82" cy="184" r="18" fill="#CDD4D2" opacity="0.75"/>
+                    <circle class="smoke-puff-3" cx="68" cy="176" r="15" fill="#B5C0BE" opacity="0.65"/>
+                  </g>
+
+                  <!-- 용 목 & 머리 -->
+                  <path d="M196 226 L160 220 Q138 214 134 192 Q132 170 148 164 L168 164 Q182 172 198 192 Z"
+                    fill="url(#dragonGold)" stroke="#5B3E1B" stroke-width="2.5" stroke-linejoin="round"/>
+                  <!-- 용 입 & 턱 -->
+                  <path d="M142 170 L108 176 Q102 184 114 190 L138 188 Z" fill="url(#dragonGold)" stroke="#5B3E1B" stroke-width="2"/>
+                  <path d="M138 196 L112 204 Q112 214 128 214 L148 208 Z" fill="#9E6E2E" stroke="#5B3E1B" stroke-width="2"/>
+                  <!-- 용 입속 대포 구멍 -->
+                  <ellipse cx="122" cy="196" rx="7" ry="6" fill="#231914" stroke="#C44D3A" stroke-width="1.5"/>
+                  <!-- 용 갈기 & 뿔 -->
+                  <path d="M150 164 L162 142 L170 158 L184 146 L184 166" fill="#C44D3A" stroke="#6E281D" stroke-width="1.8" stroke-linejoin="round"/>
+                  <!-- 용 눈 & 수염 -->
+                  <circle cx="143" cy="178" r="4" fill="#FFFDF9" stroke="#242A30" stroke-width="1.2"/>
+                  <circle cx="142" cy="178" r="2" fill="#C44D3A"/>
+                  <path d="M126 184 Q112 162 100 166" fill="none" stroke="#E5C07B" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+
+                <!-- [부위 4] 튼튼한 노 (기동력) -->
+                <g id="part-oars">
+                  <g class="oar-anim" style="transform-origin: 252px 274px;">
+                    <path d="M252 274 L228 360 L238 362 L258 274 Z" fill="#9E734A" stroke="#422C1C" stroke-width="1.8"/>
+                  </g>
+                  <g class="oar-anim" style="transform-origin: 312px 274px; animation-delay: 0.15s;">
+                    <path d="M312 274 L288 364 L298 366 L318 274 Z" fill="#9E734A" stroke="#422C1C" stroke-width="1.8"/>
+                  </g>
+                  <g class="oar-anim" style="transform-origin: 372px 274px; animation-delay: 0.3s;">
+                    <path d="M372 274 L348 366 L358 368 L378 274 Z" fill="#9E734A" stroke="#422C1C" stroke-width="1.8"/>
+                  </g>
+                  <g class="oar-anim" style="transform-origin: 432px 274px; animation-delay: 0.45s;">
+                    <path d="M432 274 L408 364 L418 366 L438 274 Z" fill="#9E734A" stroke="#422C1C" stroke-width="1.8"/>
+                  </g>
+                  <g class="oar-anim" style="transform-origin: 492px 274px; animation-delay: 0.6s;">
+                    <path d="M492 274 L468 360 L478 362 L498 274 Z" fill="#9E734A" stroke="#422C1C" stroke-width="1.8"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- 앞바다 파도 (선체 하단을 자연스럽게 감싸줌) -->
+              <g class="wave-mid">
+                <path d="M-40 318 Q10 302 60 318 T160 318 T260 318 T360 318 T460 318 T560 318 T660 318 T760 318 T860 318 L860 440 L-40 440 Z"
+                  fill="#1E3A5F" opacity="0.82"/>
+                <path d="M-40 320 Q10 305 60 320 T160 320 T260 320 T360 320 T460 320 T560 320 T660 320 T760 320 T860 320"
+                  fill="none" stroke="#85B8BE" stroke-width="3" opacity="0.55"/>
+              </g>
+              <g class="wave-slow">
+                <path d="M-40 356 Q20 342 80 356 T200 356 T320 356 T440 356 T560 356 T680 356 T800 356 L800 440 L-40 440 Z"
+                  fill="#162D4B" opacity="0.88"/>
+              </g>
+
+              <!-- ========== 6개의 인터랙티브 핀 (Hotspots) ========== -->
+              <g id="ship-hotspots-layer">
+                <!-- 핀 1: 용머리 -->
+                <g class="ship-hotspot cursor-pointer" data-part="dragon" transform="translate(132, 184)">
+                  <circle class="hotspot-ring" r="19" fill="#C44D3A"/>
+                  <circle class="hotspot-bg" r="16" fill="#C44D3A" stroke="#FFFDF9" stroke-width="3"/>
+                  <text y="5" text-anchor="middle" fill="#FFFDF9" font-size="14" font-weight="800">1</text>
+                </g>
+
+                <!-- 핀 2: 쇠못 덮개 -->
+                <g class="ship-hotspot cursor-pointer" data-part="roof" transform="translate(384, 146)">
+                  <circle class="hotspot-ring" r="19" fill="#C44D3A"/>
+                  <circle class="hotspot-bg" r="16" fill="#C44D3A" stroke="#FFFDF9" stroke-width="3"/>
+                  <text y="5" text-anchor="middle" fill="#FFFDF9" font-size="14" font-weight="800">2</text>
+                </g>
+
+                <!-- 핀 3: 사방 포구 -->
+                <g class="ship-hotspot cursor-pointer" data-part="cannons" transform="translate(296, 235)">
+                  <circle class="hotspot-ring" r="19" fill="#C44D3A"/>
+                  <circle class="hotspot-bg" r="16" fill="#C44D3A" stroke="#FFFDF9" stroke-width="3"/>
+                  <text y="5" text-anchor="middle" fill="#FFFDF9" font-size="14" font-weight="800">3</text>
+                </g>
+
+                <!-- 핀 4: 튼튼한 노 -->
+                <g class="ship-hotspot cursor-pointer" data-part="oars" transform="translate(474, 336)">
+                  <circle class="hotspot-ring" r="19" fill="#C44D3A"/>
+                  <circle class="hotspot-bg" r="16" fill="#C44D3A" stroke="#FFFDF9" stroke-width="3"/>
+                  <text y="5" text-anchor="middle" fill="#FFFDF9" font-size="14" font-weight="800">4</text>
+                </g>
+
+                <!-- 핀 5: 소나무 선체 (평저선) -->
+                <g class="ship-hotspot cursor-pointer" data-part="hull" transform="translate(226, 304)">
+                  <circle class="hotspot-ring" r="19" fill="#C44D3A"/>
+                  <circle class="hotspot-bg" r="16" fill="#C44D3A" stroke="#FFFDF9" stroke-width="3"/>
+                  <text y="5" text-anchor="middle" fill="#FFFDF9" font-size="14" font-weight="800">5</text>
+                </g>
+
+                <!-- 핀 6: 2층 내부 구조 -->
+                <g class="ship-hotspot cursor-pointer" data-part="interior" transform="translate(456, 198)">
+                  <circle class="hotspot-ring" r="19" fill="#3A7D7C"/>
+                  <circle class="hotspot-bg" r="16" fill="#3A7D7C" stroke="#FFFDF9" stroke-width="3"/>
+                  <text y="5" text-anchor="middle" fill="#FFFDF9" font-size="14" font-weight="800">6</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 우측: 선택한 부위 상세 설명 & 6개 빠른 선택 리스트 -->
+        <div class="w-full lg:w-[37%] flex flex-col gap-3 min-h-0">
+          <!-- 상세 설명 카드 -->
+          <div id="ship-detail-card" class="bg-sand rounded-2xl border border-mist shadow-card p-4 sm:p-5 flex-1 flex flex-col justify-between overflow-y-auto custom-scroll">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span id="ship-part-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-dancheong/15 text-dancheong">
+                  비밀 번호를 눌러보세요
+                </span>
+                <span id="ship-part-icon" class="text-2xl">🐢</span>
+              </div>
+
+              <h3 id="ship-part-title" class="font-serif font-bold text-xl sm:text-2xl text-navy mb-1">
+                거북선의 6가지 비밀을 찾아라!
+              </h3>
+              <p id="ship-part-title-en" class="en-gloss-block text-xs font-semibold text-celadon mb-2">
+                Discover the 6 Secrets of the Turtle Ship
+              </p>
+
+              <p id="ship-part-desc" class="text-[15px] leading-relaxed text-ink mt-2">
+                왼쪽 거북선 그림 위에 반짝이는 <strong>1번부터 6번 핀</strong>을 눌러보세요.
+                세계 최초의 돌격선 거북선이 왜 그렇게 강했는지 알 수 있어요!
+              </p>
+              <p id="ship-part-desc-en" class="en-gloss-block mt-2 pt-2 border-t border-mist text-xs text-wood leading-relaxed">
+                Tap the glowing pins (1 to 6) on the Turtle Ship to explore its amazing design!
+              </p>
+            </div>
+
+            <!-- 재미있는 포인트 팁 박스 -->
+            <div id="ship-fun-fact" class="mt-4 bg-hanji rounded-xl p-3 border border-brass/35 flex items-start gap-2.5">
+              <span class="text-lg shrink-0">💡</span>
+              <div class="text-xs sm:text-sm text-wood leading-snug">
+                <strong class="text-navy block mb-0.5">탐험 팁!</strong>
+                <span id="ship-fact-text">위쪽의 <strong>[투시 모드]</strong> 버튼을 누르면 거북선 껍질 안쪽 2층 구조를 들여다볼 수 있어요.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 하단 6개 비밀 체크 버튼 (터치 편의성 향상) -->
+          <div class="bg-sand rounded-2xl border border-mist p-2.5 grid grid-cols-3 gap-1.5 shrink-0" id="ship-quick-buttons">
+            <!-- JS에서 6개 퀵 버튼 생성 -->
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================================= -->
+      <!-- 탭 3: 학익진 전술 작전판 (인터랙티브 해전 시뮬레이션) -->
+      <!-- ========================================================= -->
+      <section id="panel-battle" class="tab-panel flex-1 min-h-0 flex-col lg:flex-row gap-4 h-full">
+        <!-- 좌측: 한산도 앞바다 인터랙티브 해전 지도 -->
+        <div class="w-full lg:w-[66%] flex flex-col bg-sand rounded-2xl border border-mist shadow-card overflow-hidden min-h-[300px] lg:min-h-0">
+          <!-- 상단 작전 현황 바 -->
+          <div class="px-4 py-2.5 bg-hanji border-b border-mist flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">🗺️</span>
+              <h2 class="font-serif font-bold text-base sm:text-lg text-navy">한산도 앞바다 학익진 작전판</h2>
+            </div>
+            <span id="battle-phase-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-navy/10 text-navy">
+              작전 대기 중
+            </span>
+          </div>
+
+          <!-- 바다 지도 SVG -->
+          <div class="flex-1 relative bg-[#CFE2E3] overflow-hidden flex items-center justify-center">
+            <!-- 승리 배너 오버레이 -->
+            <div id="battle-victory-banner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 bg-navy/95 text-sand border-2 border-brass px-5 py-2.5 rounded-2xl shadow-museum text-center">
+              <p class="font-serif font-bold text-base sm:text-lg text-brass">🎉 한산도 대첩 대승리!</p>
+              <p class="text-xs text-sand/90">학익진으로 적함을 완벽하게 물리쳤어요!</p>
+            </div>
+
+            <svg id="hakikjin-svg" viewBox="0 0 760 440" class="w-full h-full object-contain select-none" role="img" aria-label="학익진 해전 시뮬레이션 지도">
+              <defs>
+                <radialGradient id="mapSeaGrad" cx="50%" cy="55%" r="65%">
+                  <stop offset="0%" stop-color="#D7E9EA"/>
+                  <stop offset="65%" stop-color="#B7D4D8"/>
+                  <stop offset="100%" stop-color="#96BCC4"/>
+                </radialGradient>
+                <!-- 조선 판옥선 탑뷰 심볼 -->
+                <g id="joseon-panokseon">
+                  <path d="M-11 -16 L11 -16 L13 10 L7 18 L-7 18 L-13 10 Z" fill="#1E3A5F" stroke="#F6F3EB" stroke-width="1.8" stroke-linejoin="round"/>
+                  <rect x="-7" y="-8" width="14" height="16" rx="2" fill="#C19249"/>
+                  <rect x="-4" y="-3" width="8" height="6" fill="#F6F3EB"/>
+                </g>
+                <!-- 선봉 거북선 탑뷰 심볼 -->
+                <g id="joseon-turtle">
+                  <ellipse cx="0" cy="2" rx="11" ry="16" fill="#3A7D7C" stroke="#F6F3EB" stroke-width="2"/>
+                  <path d="M0 -18 L4 -12 L-4 -12 Z" fill="#E5C07B"/>
+                  <circle cx="0" cy="2" r="4" fill="#F2D9A0" opacity="0.8"/>
+                </g>
+                <!-- 적선 탑뷰 심볼 -->
+                <g id="enemy-ship">
+                  <path d="M0 -16 L9 -2 L7 15 L-7 15 L-9 -2 Z" fill="#C44D3A" stroke="#FFFDF9" stroke-width="1.6" stroke-linejoin="round"/>
+                  <rect x="-7" y="-2" width="14" height="4" rx="1" fill="#FFFDF9"/>
+                </g>
+              </defs>
+
+              <!-- 고지도 느낌의 바다 배경 -->
+              <rect x="0" y="0" width="760" height="440" fill="url(#mapSeaGrad)"/>
+
+              <!-- 은은한 바다 물결 무늬 -->
+              <g stroke="#7CA6AE" stroke-width="1.4" fill="none" opacity="0.45">
+                <path d="M120 120 Q140 112 160 120 T200 120"/>
+                <path d="M540 160 Q560 152 580 160 T620 160"/>
+                <path d="M150 320 Q170 312 190 320 T230 320"/>
+                <path d="M520 350 Q540 342 560 350 T600 350"/>
+                <path d="M340 250 Q360 242 380 250 T420 250"/>
+              </g>
+
+              <!-- 지형: 좌측 상단 견내량 좁은 해협 육지 -->
+              <path d="M0 0 L285 0 L268 75 Q245 108 188 112 Q115 116 64 152 L0 165 Z" fill="#DDD2BC" stroke="#9C8A6D" stroke-width="2"/>
+              <path d="M0 0 L262 0 L248 62 Q226 92 175 96 Q105 100 50 135 L0 144 Z" fill="#C4C9A9" opacity="0.65"/>
+              <text x="115" y="54" fill="#5B4B36" font-family="Gowun Batang, serif" font-weight="700" font-size="14">견내량 (좁은 바다)</text>
+
+              <!-- 지형: 우측 상단 거제도 쪽 섬 -->
+              <path d="M475 0 L760 0 L760 148 Q685 134 620 112 Q535 92 496 58 Z" fill="#DDD2BC" stroke="#9C8A6D" stroke-width="2"/>
+              <path d="M500 0 L760 0 L760 128 Q680 115 622 96 Q545 75 516 46 Z" fill="#C4C9A9" opacity="0.65"/>
+
+              <!-- 지형: 우측 하단 한산도 -->
+              <path d="M640 440 Q658 370 706 346 Q734 334 760 338 L760 440 Z" fill="#DDD2BC" stroke="#9C8A6D" stroke-width="2"/>
+              <text x="688" y="408" fill="#5B4B36" font-family="Gowun Batang, serif" font-weight="700" font-size="15">한산도</text>
+
+              <!-- 나침반 장식 -->
+              <g transform="translate(64, 376)" opacity="0.65">
+                <circle r="24" fill="#FFFDF9" fill-opacity="0.6" stroke="#7C583C" stroke-width="1.5"/>
+                <polygon points="0,-18 4,-4 0,-8 -4,-4" fill="#C44D3A"/>
+                <polygon points="0,18 4,4 0,8 -4,4" fill="#1E3A5F"/>
+                <text y="-26" text-anchor="middle" fill="#5B4B36" font-size="10" font-weight="700">북(N)</text>
+              </g>
+
+              <!-- 학익진 날개 대형 가이드 (2단계에서 부드럽게 나타남) -->
+              <g id="wing-guide-layer" class="transition-opacity duration-700 opacity-0">
+                <!-- 학의 날개 모양 부드러운 호(Arc) -->
+                <path d="M148 215 Q205 368 380 375 Q555 368 612 215" fill="none" stroke="#1E3A5F" stroke-width="3.5" stroke-dasharray="10 8" opacity="0.45"/>
+                <path d="M135 208 Q205 385 380 390 Q555 385 625 208 Q545 335 380 342 Q215 335 135 208 Z" fill="#1E3A5F" opacity="0.09"/>
+                <text x="380" y="416" text-anchor="middle" fill="#1E3A5F" font-family="Gowun Batang, serif" font-weight="700" font-size="16">
+                  ✦ 학이 날개를 펼친 모양 : 학익진(鶴翼陣) ✦
+                </text>
+              </g>
+
+              <!-- 포격 궤적 및 폭발 효과 레이어 -->
+              <g id="cannon-fx-layer"></g>
+
+              <!-- 적함 6척 -->
+              <g id="enemy-fleet-layer">
+                <g id="enemy-0" class="fleet-ship"><use href="#enemy-ship"/></g>
+                <g id="enemy-1" class="fleet-ship"><use href="#enemy-ship"/></g>
+                <g id="enemy-2" class="fleet-ship"><use href="#enemy-ship"/></g>
+                <g id="enemy-3" class="fleet-ship"><use href="#enemy-ship"/></g>
+                <g id="enemy-4" class="fleet-ship"><use href="#enemy-ship"/></g>
+                <g id="enemy-5" class="fleet-ship"><use href="#enemy-ship"/></g>
+              </g>
+
+              <!-- 조선 수군 9척 (판옥선 7척 + 선봉 거북선 2척) -->
+              <g id="joseon-fleet-layer">
+                <g id="joseon-0" class="fleet-ship"><use href="#joseon-panokseon"/></g>
+                <g id="joseon-1" class="fleet-ship"><use href="#joseon-panokseon"/></g>
+                <g id="joseon-2" class="fleet-ship"><use href="#joseon-panokseon"/></g>
+                <g id="joseon-3" class="fleet-ship"><use href="#joseon-turtle"/></g>
+                <g id="joseon-4" class="fleet-ship"><use href="#joseon-panokseon"/></g>
+                <g id="joseon-5" class="fleet-ship"><use href="#joseon-turtle"/></g>
+                <g id="joseon-6" class="fleet-ship"><use href="#joseon-panokseon"/></g>
+                <g id="joseon-7" class="fleet-ship"><use href="#joseon-panokseon"/></g>
+                <g id="joseon-8" class="fleet-ship"><use href="#joseon-panokseon"/></g>
+              </g>
+
+              <!-- 지도 범례 -->
+              <g transform="translate(16, 178)">
+                <rect width="128" height="72" rx="10" fill="#FFFDF9" fill-opacity="0.88" stroke="#C19249" stroke-width="1"/>
+                <circle cx="18" cy="18" r="6" fill="#1E3A5F"/>
+                <text x="32" y="22" fill="#242A30" font-size="11.5" font-weight="700">조선 판옥선</text>
+                <circle cx="18" cy="38" r="6" fill="#3A7D7C"/>
+                <text x="32" y="42" fill="#242A30" font-size="11.5" font-weight="700">선봉 거북선</text>
+                <circle cx="18" cy="58" r="6" fill="#C44D3A"/>
+                <text x="32" y="62" fill="#242A30" font-size="11.5" font-weight="700">적함</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 우측: 단계별 작전 지휘 버튼 & 학익진 해설 -->
+        <div class="w-full lg:w-[34%] flex flex-col gap-3 min-h-0">
+          <!-- 지휘 컨트롤 카드 -->
+          <div class="bg-sand rounded-2xl border border-mist shadow-card p-4 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif font-bold text-lg text-navy">전술 작전 지휘하기</h3>
+              <span class="en-gloss text-xs font-semibold text-celadon">Command Battle</span>
+            </div>
+            <p class="text-xs sm:text-sm text-wood">순서대로 버튼을 눌러 이순신 장군의 작전을 실행해 보세요!</p>
+
+            <div class="flex flex-col gap-2 mt-1">
+              <button id="btn-battle-1" type="button"
+                class="battle-step-btn w-full text-left px-4 py-3 rounded-xl border-2 border-navy bg-navy text-sand font-bold text-sm sm:text-[15px] flex items-center justify-between shadow-sm hover:opacity-95 transition-all cursor-pointer">
+                <span>1단계: 적함 유인하기</span>
+                <span class="text-xs opacity-85 bg-white/15 px-2 py-0.5 rounded-md">유인 ⛵</span>
+              </button>
+
+              <button id="btn-battle-2" type="button" disabled
+                class="battle-step-btn w-full text-left px-4 py-3 rounded-xl border-2 border-mist bg-hanji text-wood/60 font-bold text-sm sm:text-[15px] flex items-center justify-between transition-all cursor-not-allowed">
+                <span>2단계: 학익진 날개 펼치기!</span>
+                <span class="text-xs px-2 py-0.5 rounded-md bg-black/5">포위 🦅</span>
+              </button>
+
+              <button id="btn-battle-3" type="button" disabled
+                class="battle-step-btn w-full text-left px-4 py-3 rounded-xl border-2 border-mist bg-hanji text-wood/60 font-bold text-sm sm:text-[15px] flex items-center justify-between transition-all cursor-not-allowed">
+                <span>3단계: 일제 포격!</span>
+                <span class="text-xs px-2 py-0.5 rounded-md bg-black/5">발사 💥</span>
+              </button>
+
+              <button id="btn-battle-reset" type="button"
+                class="w-full mt-1 px-4 py-2 rounded-xl border border-wood/30 bg-sand hover:bg-hanji text-wood font-bold text-xs sm:text-sm transition-all cursor-pointer">
+                ↺ 처음부터 다시 하기
+              </button>
+            </div>
+          </div>
+
+          <!-- 단계별 실시간 해설 & 왜 대단할까? 팁 -->
+          <div class="flex-1 bg-sand rounded-2xl border border-mist shadow-card p-4 flex flex-col justify-between overflow-y-auto custom-scroll">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-celadon/15 text-celadon mb-2">작전 해설</span>
+              <h4 id="battle-info-title" class="font-serif font-bold text-base sm:text-lg text-navy mb-1.5">
+                좁은 바다에서 넓은 바다로!
+              </h4>
+              <p id="battle-info-desc" class="text-sm leading-relaxed text-ink">
+                적군 배들이 좁은 견내량에 숨어 있어요. 좁은 곳에서는 우리 큰 배들이 움직이기 어렵기 때문에, 먼저 넓은 한산도 앞바다로 유인해야 해요.
+              </p>
+              <p id="battle-info-en" class="en-gloss-block mt-2 pt-2 border-t border-mist text-xs text-wood leading-relaxed">
+                Lure enemy ships from the narrow strait into the wide open sea of Hansando!
+              </p>
+            </div>
+
+            <div class="mt-3 p-3 rounded-xl bg-hanji border border-brass/35 text-xs sm:text-sm text-wood">
+              <strong class="text-navy block mb-0.5">💡 학익진이 대단한 이유</strong>
+              여러 배가 학의 날개처럼 둥글게 감싸면, <strong>모든 배가 동시에 사방에서 대포를 쏠 수 있고</strong> 적은 도망갈 곳이 없어져요!
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================================= -->
+      <!-- 탭 4: 도전! 수군 퀴즈 (5문제 & 명예 탐험가 임명장) -->
+      <!-- ========================================================= -->
+      <section id="panel-quiz" class="tab-panel flex-1 min-h-0 flex-col items-center justify-center h-full">
+        <!-- 퀴즈 진행 화면 -->
+        <div id="quiz-play-view" class="w-full max-w-3xl h-full flex flex-col justify-center gap-3.5">
+          <!-- 진행도 헤더 -->
+          <div class="bg-sand rounded-2xl border border-mist px-5 py-3 shadow-sm flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-navy text-sand text-xs font-bold" id="quiz-counter">문제 1 / 5</span>
+              <span id="quiz-type-badge" class="text-xs font-bold text-celadon">객관식</span>
+            </div>
+            <div class="flex-1 max-w-xs h-2.5 bg-hanji rounded-full overflow-hidden border border-mist">
+              <div id="quiz-progress-bar" class="h-full bg-celadon rounded-full transition-all duration-500" style="width: 20%;"></div>
+            </div>
+            <span id="quiz-score-live" class="text-xs sm:text-sm font-bold text-wood">점수: 0점</span>
+          </div>
+
+          <!-- 문제 카드 -->
+          <div class="bg-sand rounded-2xl border border-mist shadow-card p-5 sm:p-6 flex flex-col gap-4 overflow-y-auto custom-scroll">
+            <div>
+              <h2 id="quiz-question" class="font-serif font-bold text-xl sm:text-2xl text-navy leading-snug"></h2>
+              <p id="quiz-question-en" class="en-gloss-block mt-1 text-xs sm:text-sm text-celadon font-medium"></p>
+            </div>
+
+            <!-- 보기 선택 버튼들 -->
+            <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- JS로 보기 버튼 렌더링 -->
+            </div>
+
+            <!-- 즉각 피드백 및 해설 박스 -->
+            <div id="quiz-feedback" class="hidden rounded-xl p-4 border-2 transition-all">
+              <div class="flex items-start gap-3">
+                <span id="quiz-fb-icon" class="text-2xl shrink-0"></span>
+                <div class="flex-1">
+                  <p id="quiz-fb-title" class="font-bold text-base mb-1"></p>
+                  <p id="quiz-fb-desc" class="text-sm text-ink leading-relaxed"></p>
+                  <p id="quiz-fb-en" class="en-gloss-block text-xs text-wood mt-1"></p>
+                </div>
+              </div>
+              <div class="mt-3 flex justify-end">
+                <button id="quiz-next-btn" type="button"
+                  class="px-5 py-2.5 rounded-xl bg-navy text-sand font-bold text-sm hover:bg-navy/90 transition-all shadow-sm cursor-pointer">
+                  다음 문제 →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 퀴즈 완료 화면: 명예 조선 수군 탐험가 임명장 -->
+        <div id="quiz-result-view" class="hidden w-full max-w-3xl h-full flex flex-col justify-center items-center gap-3 relative overflow-hidden">
+          <!-- 축하 꽃가루 컨테이너 -->
+          <div id="confetti-layer" class="absolute inset-0 pointer-events-none overflow-hidden z-20"></div>
+
+          <!-- 임명장 본체 -->
+          <div class="certificate-frame w-full rounded-2xl p-5 sm:p-7 relative shadow-museum text-center flex flex-col items-center gap-3 z-10">
+            <!-- 상단 전통 문양 배지 -->
+            <div class="flex items-center gap-2 text-brass font-bold text-xs tracking-widest uppercase">
+              <span>✦</span>
+              <span>한글학교 역사 탐험관 공식 인증</span>
+              <span>✦</span>
+            </div>
+
+            <h2 class="font-serif font-bold text-2xl sm:text-3xl text-navy tracking-wide">
+              임 명 장
+            </h2>
+            <p class="en-gloss-block text-xs font-semibold text-celadon -mt-2">
+              Certificate of Honorary Joseon Naval Explorer
+            </p>
+
+            <!-- 학생 이름 입력 및 실시간 반영 -->
+            <div class="flex flex-wrap items-center justify-center gap-2 my-1">
+              <span class="text-sm font-bold text-wood">성명:</span>
+              <input id="student-name-input" type="text" maxlength="14" placeholder="여기에 이름을 적어요"
+                class="font-serif font-bold text-center text-lg sm:text-xl text-navy bg-hanji border-b-2 border-brass px-3 py-1 rounded-t-lg focus:outline-none focus:border-navy w-48 sm:w-56" />
+              <span class="text-sm font-bold text-wood">어린이</span>
+            </div>
+
+            <!-- 획득 칭호 & 점수 -->
+            <div class="bg-hanji/90 border border-mist rounded-xl px-5 py-3 max-w-xl w-full">
+              <p class="text-xs font-bold text-celadon mb-1" id="cert-score-text">5문제 중 5문제 정답!</p>
+              <p class="text-sm sm:text-base text-ink leading-relaxed">
+                위 어린이는 이순신 장군의 나라 사랑 정신과 거북선, 학익진의 지혜를 훌륭하게 탐험하였기에
+                <strong id="cert-rank-title" class="text-dancheong font-serif text-base sm:text-lg">「명예 조선 수군 통제사」</strong>
+                로 임명합니다!
+              </p>
+            </div>
+
+            <!-- 하단 날짜 & 낙관(전통 붉은 도장) -->
+            <div class="w-full max-w-xl flex items-center justify-between pt-2 px-2">
+              <div class="text-left">
+                <p id="cert-date" class="text-xs text-wood font-medium"></p>
+                <p class="font-serif font-bold text-sm text-navy">한글학교 역사 탐험관장</p>
+              </div>
+              <!-- 전통 붉은 낙관 SVG -->
+              <div class="w-14 h-14 rounded-lg border-2 border-dancheong bg-dancheong/5 flex items-center justify-center rotate-[-4deg] select-none">
+                <span class="font-serif font-bold text-dancheong text-xs leading-tight text-center">이순신<br/>탐험관</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 하단 다시 풀기 & 다른 탭 이동 버튼 -->
+          <div class="flex items-center gap-3 z-10">
+            <button id="quiz-retry-btn" type="button"
+              class="px-5 py-2.5 rounded-xl bg-navy text-sand font-bold text-sm hover:bg-navy/90 shadow-sm transition-all cursor-pointer">
+              ↺ 퀴즈 다시 도전하기
+            </button>
+            <button id="quiz-goto-ship-btn" type="button"
+              class="px-5 py-2.5 rounded-xl bg-sand border border-wood/30 text-navy font-bold text-sm hover:bg-hanji transition-all cursor-pointer">
+              🐢 거북선 다시 보기
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 애플리케이션 인터랙션 및 데이터 스크립트 -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+       * 1. 사운드 엔진 (외부 URL 없이 Web Audio API로 깔끔하게 합성)
+       * --------------------------------------------------------- */
+      const SoundEngine = {
+        ctx: null,
+        enabled: true,
+
+        init() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              this.ctx = new AudioCtx();
+            }
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        },
+
+        playTone(freq, duration, type = 'sine', volume = 0.08, delay = 0) {
+          if (!this.enabled) return;
+          try {
+            this.init();
+            if (!this.ctx) return;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            const start = this.ctx.currentTime + delay;
+
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, start);
+
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.exponentialRampToValueAtTime(volume, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(start);
+            osc.stop(start + duration + 0.02);
+          } catch (e) {
+            // 오디오 컨텍스트 제한 환경에서도 안전하게 무시
+          }
+        },
+
+        click() {
+          this.playTone(520, 0.08, 'triangle', 0.06);
+        },
+
+        discover() {
+          this.playTone(587.33, 0.14, 'sine', 0.08, 0);
+          this.playTone(880, 0.22, 'sine', 0.09, 0.09);
+        },
+
+        correct() {
+          this.playTone(523.25, 0.14, 'sine', 0.09, 0);
+          this.playTone(659.25, 0.14, 'sine', 0.09, 0.1);
+          this.playTone(783.99, 0.28, 'sine', 0.1, 0.2);
+        },
+
+        wrong() {
+          this.playTone(260, 0.18, 'triangle', 0.08, 0);
+          this.playTone(215, 0.24, 'triangle', 0.08, 0.14);
+        },
+
+        cannon() {
+          if (!this.enabled) return;
+          try {
+            this.init();
+            if (!this.ctx) return;
+            const bufferSize = this.ctx.sampleRate * 0.28;
+            const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+              data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+            }
+            const noise = this.ctx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(280, this.ctx.currentTime);
+
+            const gain = this.ctx.createGain();
+            gain.gain.setValueAtTime(0.18, this.ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.28);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.ctx.destination);
+            noise.start();
+          } catch (e) {}
+        },
+
+        fanfare() {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, idx) => this.playTone(n, 0.28, 'sine', 0.09, idx * 0.11));
+        }
+      };
+
+      /* ---------------------------------------------------------
+       * 2. 탭 1 데이터: 이순신 장군 5단계 생애 & 맞춤 SVG 삽화
+       * --------------------------------------------------------- */
+      const STORY_DATA = [
+        {
+          step: '1단계',
+          shortTitle: '어린 시절과 꿈',
+          era: '1545년 ~ 어린 시절',
+          eraEn: 'Childhood & Dreams',
+          title: '정의롭고 책임감 있던 소년 이순신',
+          titleEn: 'A Brave and Responsible Boy',
+          quote: '"대장 놀이를 할 때도 언제나 친구들을 공정하게 이끌었어요."',
+          body: '이순신 장군은 어릴 때부터 친구들과 전쟁 놀이를 하며 대장 역할을 맡곤 했어요. 하지만 힘으로 친구를 괴롭히지 않고, 약속을 꼭 지키며 약한 사람을 돕는 정의로운 소년이었답니다. 나무로 활을 만들어 쏘며 나라를 지키는 멋진 장군이 되기를 꿈꾸었어요.',
+          bodyEn: 'Even as a young boy, Yi Sun-sin was fair, brave, and responsible. He practiced archery with wooden bows and dreamed of protecting his country.',
+          vocab: [
+            { word: '정의롭다', meaning: '바르고 옳은 일을 지키려는 마음이에요.', en: 'Righteous / Fair' },
+            { word: '책임감', meaning: '맡은 일을 끝까지 해내려는 마음이에요.', en: 'Sense of responsibility' }
+          ],
+          svg: `
+            <svg viewBox="0 0 320 220" class="w-full h-full">
+              <defs>
+                <linearGradient id="st1Sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F5EFE0"/><stop offset="100%" stop-color="#D9E5DF"/>
+                </linearGradient>
+              </defs>
+              <rect width="320" height="220" fill="url(#st1Sky)"/>
+              <circle cx="255" cy="52" r="24" fill="#E8C784" opacity="0.7"/>
+              <path d="M0 165 Q95 130 190 158 T320 148 L320 220 L0 220 Z" fill="#9BB5A4"/>
+              <path d="M0 182 Q130 158 320 178 L320 220 L0 220 Z" fill="#6F8F7D"/>
+              <!-- 전통 소나무 -->
+              <path d="M58 188 Q62 140 50 96" stroke="#7C583C" stroke-width="11" stroke-linecap="round" fill="none"/>
+              <ellipse cx="48" cy="86" rx="38" ry="18" fill="#3A6E62"/>
+              <ellipse cx="78" cy="100" rx="28" ry="14" fill="#4B8273"/>
+              <!-- 활을 든 소년 이순신 -->
+              <g transform="translate(178, 128)">
+                <ellipse cx="0" cy="54" rx="20" ry="6" fill="#242A30" opacity="0.16"/>
+                <path d="M-13 50 L-9 10 L9 10 L13 50 Z" fill="#1E3A5F"/>
+                <path d="M-11 22 L11 22 L12 30 L-12 30 Z" fill="#C19249"/>
+                <circle cx="0" cy="-4" r="13" fill="#F2D1B3"/>
+                <path d="M-13 -8 Q0 -24 13 -8 Q6 -14 -13 -8 Z" fill="#2B2E34"/>
+                <!-- 나무 활 -->
+                <path d="M18 -14 Q36 8 18 30" fill="none" stroke="#7C583C" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="18" y1="-14" x2="18" y2="30" stroke="#F6F3EB" stroke-width="1.2"/>
+                <line x1="6" y1="8" x2="34" y2="8" stroke="#5B3E28" stroke-width="2"/>
+                <polygon points="35,8 29,5 29,11" fill="#C44D3A"/>
+              </g>
+            </svg>`
+        },
+        {
+          step: '2단계',
+          shortTitle: '무과 급제와 준비',
+          era: '1576년 ~ 1591년',
+          eraEn: 'Military Exam & Preparation',
+          title: '실패를 딛고 일어나 바다를 준비하다',
+          titleEn: 'Perseverance & Preparing for War',
+          quote: '"다리가 부러져도 포기하지 않고 버드나무 가지로 묶고 끝까지 달렸어요!"',
+          body: '이순신 장군은 첫 번째 무과(장군 시험)에서 말에서 떨어져 다리가 부러졌지만, 버드나무 껍질로 다리를 묶고 끝까지 시험을 마쳤어요. 4년 뒤 마침내 당당히 합격했지요! 임진왜란이 일어나기 전에는 미리 거북선을 만들고 군사들을 훈련하며 철저하게 나라를 지킬 준비를 했어요.',
+          bodyEn: 'He fell off a horse during his first exam and broke his leg, yet tied it with willow bark and refused to give up. Later he passed and built the Turtle Ship before the war began.',
+          vocab: [
+            { word: '무과 급제', meaning: '조선 시대에 장군이 되는 시험에 합격하는 것이에요.', en: 'Passing the military exam' },
+            { word: '불굴의 의지', meaning: '어려움이 있어도 절대 포기하지 않는 단단한 마음이에요.', en: 'Unbreakable determination' }
+          ],
+          svg: `
+            <svg viewBox="0 0 320 220" class="w-full h-full">
+              <rect width="320" height="220" fill="#F3EDE0"/>
+              <!-- 떠오르는 해 -->
+              <circle cx="95" cy="118" r="46" fill="#E6B972" opacity="0.45"/>
+              <path d="M0 165 L320 165 L320 220 L0 220 Z" fill="#C8B696"/>
+              <!-- 과녁 (활쏘기 시험) -->
+              <g transform="translate(242, 118)">
+                <line x1="-18" y1="54" x2="0" y2="-10" stroke="#7C583C" stroke-width="5"/>
+                <line x1="18" y1="54" x2="0" y2="-10" stroke="#7C583C" stroke-width="5"/>
+                <circle cx="0" cy="0" r="34" fill="#FFFDF9" stroke="#7C583C" stroke-width="3"/>
+                <circle cx="0" cy="0" r="22" fill="#1E3A5F"/>
+                <circle cx="0" cy="0" r="10" fill="#C44D3A"/>
+                <!-- 명중한 화살 -->
+                <line x1="-42" y1="-16" x2="0" y2="0" stroke="#5B3E28" stroke-width="2.5"/>
+                <polygon points="-44,-17 -35,-19 -37,-11" fill="#C19249"/>
+              </g>
+              <!-- 거북선 설계도 두루마리 -->
+              <g transform="translate(36, 98)">
+                <rect x="0" y="0" width="136" height="84" rx="6" fill="#FFFDF9" stroke="#7C583C" stroke-width="2.5"/>
+                <rect x="-8" y="-4" width="12" height="92" rx="4" fill="#C19249"/>
+                <rect x="132" y="-4" width="12" height="92" rx="4" fill="#C19249"/>
+                <!-- 설계도 안 거북선 스케치 -->
+                <path d="M26 52 Q68 20 110 52 Z" fill="none" stroke="#1E3A5F" stroke-width="2"/>
+                <rect x="24" y="52" width="88" height="14" rx="3" fill="none" stroke="#1E3A5F" stroke-width="2"/>
+                <text x="68" y="20" text-anchor="middle" fill="#7C583C" font-family="Gowun Batang, serif" font-size="11" font-weight="700">거북선 설계도</text>
+              </g>
+            </svg>`
+        },
+        {
+          step: '3단계',
+          shortTitle: '한산도 대첩',
+          era: '1592년 임진왜란',
+          eraEn: 'Battle of Hansando (1592)',
+          title: '학의 날개 전술, 한산도 대첩 승리!',
+          titleEn: 'Great Victory with the Crane-Wing Formation',
+          quote: '"넓은 바다로 유인한 뒤, 학이 날개를 펼치듯 적을 감싸라!"',
+          body: '1592년 임진왜란이 일어났을 때, 이순신 장군은 적은 수의 배로도 지혜로운 전술을 펼쳐 큰 승리를 거두었어요. 특히 한산도 앞바다에서는 배들을 반원 모양으로 펼쳐 사방에서 대포를 쏘는 「학익진」으로 적의 배들을 크게 물리쳤답니다.',
+          bodyEn: 'At the Battle of Hansando, Admiral Yi lured enemy ships into open water and surrounded them with the Crane-Wing formation (Hakikjin), winning one of history’s greatest naval victories.',
+          vocab: [
+            { word: '전술', meaning: '전쟁이나 경기에서 이기기 위해 세우는 지혜로운 방법이에요.', en: 'Tactics / Strategy' },
+            { word: '학익진', meaning: '배들을 학이 날개를 펼친 모양처럼 둥글게 배치하는 진법이에요.', en: 'Crane-Wing formation' }
+          ],
+          svg: `
+            <svg viewBox="0 0 320 220" class="w-full h-full">
+              <rect width="320" height="220" fill="#BBD6DA"/>
+              <!-- 섬 -->
+              <path d="M0 0 L95 0 Q82 48 0 65 Z" fill="#C9C7A6"/>
+              <path d="M235 220 Q255 170 320 160 L320 220 Z" fill="#C9C7A6"/>
+              <!-- 학익진 반원 점선 -->
+              <path d="M58 105 Q160 215 262 105" fill="none" stroke="#1E3A5F" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.6"/>
+              <!-- 조선 수군 배 5척 -->
+              <g fill="#1E3A5F" stroke="#FFFDF9" stroke-width="1.5">
+                <circle cx="72" cy="122" r="9"/>
+                <circle cx="110" cy="154" r="9"/>
+                <circle cx="160" cy="166" r="10" fill="#3A7D7C"/>
+                <circle cx="210" cy="154" r="9"/>
+                <circle cx="248" cy="122" r="9"/>
+              </g>
+              <!-- 중앙 적선 3척 -->
+              <g fill="#C44D3A" stroke="#FFFDF9" stroke-width="1.5">
+                <polygon points="160,72 169,92 151,92"/>
+                <polygon points="134,88 143,108 125,108"/>
+                <polygon points="186,88 195,108 177,108"/>
+              </g>
+              <!-- 포탄 화살표 -->
+              <g stroke="#C19249" stroke-width="2" stroke-dasharray="3 3">
+                <line x1="82" y1="118" x2="128" y2="98"/>
+                <line x1="160" y1="154" x2="160" y2="100"/>
+                <line x1="238" y1="118" x2="192" y2="98"/>
+              </g>
+            </svg>`
+        },
+        {
+          step: '4단계',
+          shortTitle: '명량 해전',
+          era: '1597년 정유재란',
+          eraEn: 'Battle of Myeongnyang (1597)',
+          title: '12척의 배로 이룬 기적, 명량 해전',
+          titleEn: 'Miracle of the 12 Ships at Myeongnyang',
+          quote: '"신에게는 아직 12척의 배가 남아 있사옵니다."',
+          body: '전쟁이 다시 일어났을 때 조선 수군에 남은 배는 단 12척뿐이었어요. 하지만 이순신 장군은 물살이 아주 빠르고 좁은 「울돌목」 바다의 지형을 이용해 133척이나 되는 적함들을 막아냈어요. 두려움을 용기로 바꾼 기적 같은 승리였답니다!',
+          bodyEn: 'With only 12 ships left against 133 enemy vessels, Admiral Yi used the fierce swirling currents of the Uldolmok Strait to achieve a miraculous victory.',
+          vocab: [
+            { word: '울돌목', meaning: '바닷물이 소리를 내며 세차게 소용돌이치는 좁은 바다예요.', en: 'Uldolmok Strait (roaring currents)' },
+            { word: '기적', meaning: '믿기 어려울 만큼 놀랍고 대단한 일이에요.', en: 'Miracle' }
+          ],
+          svg: `
+            <svg viewBox="0 0 320 220" class="w-full h-full">
+              <rect width="320" height="220" fill="#1E3A5F"/>
+              <!-- 울돌목 거센 소용돌이 물살 -->
+              <g fill="none" stroke="#6FA6AC" stroke-width="2.5" opacity="0.55">
+                <path d="M40 165 Q95 135 150 165 T260 165"/>
+                <path d="M20 190 Q85 162 150 190 T280 190"/>
+                <path d="M210 140 C235 120 265 135 255 155 C245 170 222 162 228 148"/>
+                <path d="M62 145 C80 130 105 140 96 155 C90 166 72 160 76 150"/>
+              </g>
+              <!-- 웅장한 대장선 -->
+              <g transform="translate(105, 86)">
+                <path d="M12 58 L108 58 L98 80 L22 80 Z" fill="#7C583C" stroke="#E5C07B" stroke-width="2"/>
+                <rect x="28" y="34" width="64" height="24" rx="4" fill="#9C724E" stroke="#422C1C" stroke-width="1.8"/>
+                <line x1="60" y1="4" x2="60" y2="34" stroke="#F6F3EB" stroke-width="3"/>
+                <path d="M62 6 L92 14 L62 24 Z" fill="#C44D3A"/>
+              </g>
+              <!-- '12척' 상징 엠블럼 -->
+              <g transform="translate(248, 54)">
+                <circle r="30" fill="#C19249" fill-opacity="0.22" stroke="#E5C07B" stroke-width="2"/>
+                <text y="6" text-anchor="middle" fill="#F6F3EB" font-family="Gowun Batang, serif" font-weight="700" font-size="18">12척</text>
+              </g>
+            </svg>`
+        },
+        {
+          step: '5단계',
+          shortTitle: '난중일기와 마지막',
+          era: '1592년 ~ 1598년',
+          eraEn: 'War Diary & Legacy',
+          title: '매일 기록한 진심, 『난중일기』',
+          titleEn: 'Nanjung Ilgi: A Diary of Love for Country',
+          quote: '"싸움이 한창 급하니, 내가 죽었다는 말을 절대 알리지 마라."',
+          body: '이순신 장군은 전쟁 중에도 7년 동안 거의 매일 「난중일기」를 썼어요. 날씨, 훈련 이야기, 백성과 어머니를 걱정하는 따뜻한 마음이 고스란히 담겨 있지요. 마지막 노량 해전에서 나라를 지키다 세상을 떠나셨지만, 그 용기와 정직함은 지금도 우리 마음에 살아 있어요.',
+          bodyEn: 'For 7 years during the war, he wrote his famous diary, Nanjung Ilgi, recording daily battles, weather, and his deep care for his mother and the Korean people.',
+          vocab: [
+            { word: '난중일기', meaning: '이순신 장군이 전쟁 중에 직접 쓴 소중한 일기예요.', en: 'War Diary of Yi Sun-sin' },
+            { word: '애국심', meaning: '자신의 나라와 백성을 깊이 사랑하고 아끼는 마음이에요.', en: 'Patriotism / Love of country' }
+          ],
+          svg: `
+            <svg viewBox="0 0 320 220" class="w-full h-full">
+              <rect width="320" height="220" fill="#2A3441"/>
+              <!-- 따뜻한 촛불 빛 -->
+              <circle cx="242" cy="78" r="58" fill="#E8C27A" opacity="0.18"/>
+              <circle cx="242" cy="78" r="30" fill="#F2D9A0" opacity="0.28"/>
+              <!-- 책상 -->
+              <rect x="0" y="160" width="320" height="60" fill="#63452E"/>
+              <!-- 난중일기 한지 책 -->
+              <g transform="translate(56, 78)">
+                <rect x="0" y="0" width="136" height="96" rx="5" fill="#F6F3EB" stroke="#C19249" stroke-width="2.5"/>
+                <line x1="16" y1="0" x2="16" y2="96" stroke="#C44D3A" stroke-width="2" stroke-dasharray="6 4"/>
+                <rect x="38" y="14" width="32" height="66" fill="#FFFDF9" stroke="#7C583C" stroke-width="1.2"/>
+                <text x="54" y="34" text-anchor="middle" fill="#242A30" font-family="Gowun Batang, serif" font-weight="700" font-size="13">난</text>
+                <text x="54" y="49" text-anchor="middle" fill="#242A30" font-family="Gowun Batang, serif" font-weight="700" font-size="13">중</text>
+                <text x="54" y="64" text-anchor="middle" fill="#242A30" font-family="Gowun Batang, serif" font-weight="700" font-size="13">일</text>
+                <text x="54" y="79" text-anchor="middle" fill="#242A30" font-family="Gowun Batang, serif" font-weight="700" font-size="13">기</text>
+                <!-- 세로 글씨 느낌 선 -->
+                <g stroke="#7C583C" stroke-width="1.6" opacity="0.55">
+                  <line x1="90" y1="18" x2="90" y2="76"/>
+                  <line x1="104" y1="18" x2="104" y2="68"/>
+                  <line x1="118" y1="18" x2="118" y2="72"/>
+                </g>
+              </g>
+              <!-- 촛대 & 붓 -->
+              <rect x="235" y="92" width="14" height="68" rx="3" fill="#FFFDF9"/>
+              <path d="M242 66 Q250 82 242 90 Q234 82 242 66 Z" fill="#E89342"/>
+              <line x1="168" y1="184" x2="270" y2="174" stroke="#3E2A1C" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>`
+        }
+      ];
+
+      /* ---------------------------------------------------------
+       * 3. 탭 2 데이터: 거북선 6가지 비밀
+       * --------------------------------------------------------- */
+      const SHIP_PARTS = {
+        dragon: {
+          num: 1,
+          short: '용머리',
+          icon: '🐉',
+          title: '불과 연기를 뿜는 「용머리」',
+          titleEn: 'Dragon Head (Cannon & Smoke)',
+          desc: '거북선 맨 앞의 위엄 있는 용머리 입속에는 대포가 숨어 있어요! 또 유황과 염초를 태워 매캐한 연기를 뿜어내어, 적군을 깜짝 놀라게 하고 우리 배의 움직임을 가리는 연막 역할도 했답니다.',
+          descEn: 'The fierce dragon head fired cannons and blew thick sulfur smoke to frighten enemies and hide the ship’s movement.',
+          fact: '지금 거북선 그림을 보세요! 용머리에서 유황 연기와 불꽃이 뿜어져 나오고 있어요!'
+        },
+        roof: {
+          num: 2,
+          short: '쇠못 덮개',
+          icon: '🛡️',
+          title: '적이 못 올라오는 「쇠못 덮개」',
+          titleEn: 'Spiked Iron Roof (Turtle Shell)',
+          desc: '적군들은 칼싸움을 잘해서 우리 배 위로 뛰어오르려 했어요. 하지만 거북선은 단단한 지붕 위에 뾰족한 쇠못과 칼날을 촘촘히 꽂아 두어서, 적이 절대로 뛰어내릴 수 없었답니다!',
+          descEn: 'Sharp iron spikes covered the curved roof so enemy soldiers could not jump onto the deck.',
+          fact: '우리 수군만 지나다닐 수 있도록 등껍질 위에는 좁은 십자(+) 모양 길도 만들어 두었어요.'
+        },
+        cannons: {
+          num: 3,
+          short: '사방 포구',
+          icon: '💥',
+          title: '어느 쪽이든 쏘는 「사방 포구」',
+          titleEn: 'All-Around Cannon Ports',
+          desc: '거북선은 앞쪽 용머리, 뒤쪽 꼬리, 그리고 양옆의 수많은 구멍(포구)에 대포를 설치했어요. 그래서 적함 한가운데로 돌진해서 사방으로 대포를 쏘며 적의 대형을 무너뜨릴 수 있었지요!',
+          descEn: 'With gunports on the front, back, and both sides, the Turtle Ship could fire cannons in every direction.',
+          fact: '멀리 날아가는 천자총통, 지자총통, 현자총통, 황자총통 같은 조선의 대포를 사용했어요.'
+        },
+        oars: {
+          num: 4,
+          short: '튼튼한 노',
+          icon: '🚣',
+          title: '바람 없이도 쌩쌩 「튼튼한 노」',
+          titleEn: 'Sturdy Oars (Fast Mobility)',
+          desc: '바다에 바람이 불지 않아도 거북선은 문제없었어요! 양옆에 달린 튼튼한 노를 수군들이 힘을 합쳐 저으면, 원하는 방향으로 아주 빠르고 힘차게 나아갈 수 있었답니다.',
+          descEn: 'Even without wind, crews rowed strong oars together to move fast and maneuver quickly.',
+          fact: '양쪽 노가 엇갈리지 않도록 한 사람 한 사람이 구호에 맞춰 호흡을 맞추는 것이 중요했어요!'
+        },
+        hull: {
+          num: 5,
+          short: '소나무 선체',
+          icon: '🪵',
+          title: '제자리 빙글! 「소나무 평저선」',
+          titleEn: 'Flat-Bottomed Pine Wood Hull',
+          desc: '거북선은 굵고 단단한 한국 소나무로 만들었고, 배 밑바닥이 평평한 「평저선」이에요. 뾰족한 적선보다 물 위에서 훨씬 안정적이고, 좁은 바다에서도 제자리에서 빙글 방향을 바꾸기 쉬웠답니다.',
+          descEn: 'Built with thick pine wood and a flat bottom, it stayed steady while firing cannons and could turn sharply in narrow seas.',
+          fact: '대포를 쏠 때 배가 흔들리지 않는 것도 튼튼하고 평평한 밑바닥 덕분이에요!'
+        },
+        interior: {
+          num: 6,
+          short: '2층 내부',
+          icon: '🏠',
+          title: '알차게 나눈 「2층 내부 구조」',
+          titleEn: 'Two-Story Interior Decks',
+          desc: '거북선 안쪽은 1층과 2층으로 똑똑하게 나뉘어 있어요. 1층에서는 노를 젓고 식량과 무기를 보관하며 쉬었고, 2층에서는 대포를 쏘고 적과 싸웠어요. 사다리로 두 층을 오갔답니다!',
+          descEn: 'Deck 1 was for rowing, resting, and storing supplies; Deck 2 was the battle deck for cannons and soldiers.',
+          fact: '투시 모드가 자동으로 켜졌어요! 거북선 안쪽 1층과 2층의 모습을 자세히 살펴보세요.'
+        }
+      };
+
+      /* ---------------------------------------------------------
+       * 4. 탭 3 데이터: 학익진 3단계 함선 좌표
+       * --------------------------------------------------------- */
+      const BATTLE_POSITIONS = {
+        // 초기 상태 (견내량에 모여있는 적선 & 멀리서 살피는 조선 수군)
+        init: {
+          badge: '작전 대기 중',
+          title: '좁은 바다에서 넓은 바다로!',
+          desc: '적군 배들이 좁은 견내량 해협에 모여 있어요. 좁은 곳에서는 큰 배를 돌리기 어려우니, 먼저 [1단계: 적함 유인하기]를 눌러 넓은 한산도 앞바다로 유인해 보세요!',
+          en: 'Enemy ships are hiding in the narrow strait. Tap Step 1 to lure them into open water!',
+          joseon: [
+            { x: 240, y: 365, r: 0 }, { x: 280, y: 375, r: 0 }, { x: 320, y: 380, r: 0 },
+            { x: 350, y: 205, r: 0 }, // 유인 선봉 거북선 1
+            { x: 380, y: 385, r: 0 },
+            { x: 410, y: 205, r: 0 }, // 유인 선봉 거북선 2
+            { x: 440, y: 380, r: 0 }, { x: 480, y: 375, r: 0 }, { x: 520, y: 365, r: 0 }
+          ],
+          enemy: [
+            { x: 335, y: 42, r: 180 }, { x: 380, y: 38, r: 180 }, { x: 425, y: 44, r: 180 },
+            { x: 352, y: 78, r: 180 }, { x: 398, y: 76, r: 180 }, { x: 378, y: 108, r: 180 }
+          ]
+        },
+        // 1단계: 유인 성공 (적선들이 넓은 바다 중앙으로 내려옴)
+        step1: {
+          badge: '1단계: 적함 유인 완료',
+          title: '유인 성공! 적함이 넓은 바다로 나왔어요',
+          desc: '우리 선봉 배들이 뒤로 물러나는 척하자, 적군 배들이 쫓아오며 넓은 한산도 앞바다 한가운데로 들어왔어요! 이제 [2단계: 학익진 날개 펼치기!]를 명령하세요.',
+          en: 'Success! Our vanguard lured the enemy fleet right into the center of the open bay. Now spread the Crane-Wing formation!',
+          joseon: [
+            { x: 255, y: 350, r: 0 }, { x: 295, y: 360, r: 0 }, { x: 335, y: 366, r: 0 },
+            { x: 355, y: 318, r: 0 },
+            { x: 380, y: 368, r: 0 },
+            { x: 405, y: 318, r: 0 },
+            { x: 425, y: 366, r: 0 }, { x: 465, y: 360, r: 0 }, { x: 505, y: 350, r: 0 }
+          ],
+          enemy: [
+            { x: 345, y: 175, r: 180 }, { x: 385, y: 168, r: 180 }, { x: 422, y: 178, r: 180 },
+            { x: 358, y: 215, r: 180 }, { x: 404, y: 214, r: 180 }, { x: 382, y: 246, r: 180 }
+          ]
+        },
+        // 2단계: 학익진 날개 펼치기 (완벽한 반원 포위)
+        step2: {
+          badge: '2단계: 학익진 대형 완성!',
+          title: '학이 날개를 활짝 펼쳤어요!',
+          desc: '멋져요! 조선 판옥선과 거북선들이 반원 모양(학익진)으로 적함을 둥글게 감쌌어요. 이제 모든 배의 대포가 가운데 적함을 겨누고 있어요. [3단계: 일제 포격!]을 눌러주세요!',
+          en: 'Awesome! The Joseon fleet formed the curved Crane-Wing semicircle surrounding the enemy. Ready to fire all cannons!',
+          joseon: [
+            { x: 165, y: 215, r: 80 },  // 왼쪽 날개 끝
+            { x: 200, y: 285, r: 52 },
+            { x: 258, y: 336, r: 28 },
+            { x: 318, y: 324, r: 16 },  // 선봉 거북선 좌
+            { x: 380, y: 362, r: 0 },   // 중앙 대장선
+            { x: 442, y: 324, r: -16 }, // 선봉 거북선 우
+            { x: 502, y: 336, r: -28 },
+            { x: 560, y: 285, r: -52 },
+            { x: 595, y: 215, r: -80 }  // 오른쪽 날개 끝
+          ],
+          enemy: [
+            { x: 348, y: 188, r: 170 }, { x: 386, y: 178, r: 185 }, { x: 422, y: 192, r: 195 },
+            { x: 356, y: 226, r: 160 }, { x: 406, y: 224, r: 205 }, { x: 380, y: 248, r: 180 }
+          ]
+        },
+        // 3단계: 일제 포격 및 승리
+        step3: {
+          badge: '3단계: 일제 포격 · 대승리!',
+          title: '한산도 대첩 대승리!',
+          desc: '사방에서 날아온 조선 수군의 대포에 적함들이 혼비백산하여 흩어졌어요! 이순신 장군의 뛰어난 지혜와 수군들의 협동심으로 바다를 지켜냈답니다.',
+          en: 'Cannon fire from every direction overwhelmed the enemy fleet! Admiral Yi’s brilliance secured Korea’s seas.',
+          joseon: [
+            { x: 175, y: 218, r: 80 },
+            { x: 210, y: 282, r: 52 },
+            { x: 264, y: 330, r: 28 },
+            { x: 324, y: 306, r: 14 },
+            { x: 380, y: 352, r: 0 },
+            { x: 436, y: 306, r: -14 },
+            { x: 496, y: 330, r: -28 },
+            { x: 550, y: 282, r: -52 },
+            { x: 585, y: 218, r: -80 }
+          ],
+          enemy: [
+            { x: 330, y: 152, r: 22 }, { x: 384, y: 130, r: -15 }, { x: 440, y: 158, r: 45 },
+            { x: 344, y: 204, r: 120 }, { x: 418, y: 202, r: 240 }, { x: 382, y: 228, r: 305 }
+          ]
+        }
+      };
+
+      /* ---------------------------------------------------------
+       * 5. 탭 4 데이터: 수군 퀴즈 5문제
+       * --------------------------------------------------------- */
+      const QUIZ_DATA = [
+        {
+          type: '객관식',
+          question: '1. 이순신 장군이 한산도 대첩에서 배들을 학이 날개를 펼친 모양으로 배치한 전술의 이름은 무엇일까요?',
+          questionEn: 'What is the name of the Crane-Wing naval formation used at the Battle of Hansando?',
+          options: ['학익진', '거북진', '태풍진', '돌격진'],
+          answer: 0,
+          explanation: '정답은 「학익진」이에요! 학이 날개를 펼친 것처럼 반원으로 적을 감싸 여러 배가 동시에 대포를 쏠 수 있었답니다.',
+          explanationEn: 'Hakikjin (Crane-Wing Formation) surrounded enemy ships so all Korean ships could fire cannons together.'
+        },
+        {
+          type: 'OX 퀴즈',
+          question: '2. 거북선의 지붕 위에 뾰족한 쇠못을 꽂은 까닭은 적군이 배 위로 뛰어오르지 못하게 막기 위해서였다.',
+          questionEn: 'True or False: Iron spikes were placed on the Turtle Ship’s roof to stop enemies from boarding.',
+          options: ['O (맞아요!)', 'X (아니에요!)'],
+          answer: 0,
+          explanation: '맞아요(O)! 단단한 지붕과 뾰족한 쇠못 덕분에 적군이 거북선 위로 뛰어내려 칼싸움을 걸지 못했어요.',
+          explanationEn: 'True! The curved roof and sharp spikes protected the crew from enemy boarding attacks.'
+        },
+        {
+          type: '객관식',
+          question: '3. 거북선 맨 앞의 「용머리」에서는 적을 놀라게 하고 우리 배를 숨기기 위해 무엇을 뿜어냈을까요?',
+          questionEn: 'What came out of the Turtle Ship’s dragon head to scare enemies and hide the ship?',
+          options: ['시원한 바닷물', '유황 연기와 대포', '비눗방울', '종이비행기'],
+          answer: 1,
+          explanation: '정답은 「유황 연기와 대포」예요! 용 입속에서 대포를 쏘고 매캐한 연기를 뿜어 적군을 크게 당황하게 만들었어요.',
+          explanationEn: 'The dragon head fired cannons and blew thick sulfur smoke to intimidate enemies.'
+        },
+        {
+          type: '객관식',
+          question: '4. "신에게는 아직 12척의 배가 남아 있사옵니다."라는 말과 함께 133척의 적함을 물리친 해전은 어디일까요?',
+          questionEn: 'In which battle did Admiral Yi defeat 133 enemy ships with only 12 ships?',
+          options: ['명량 해전', '남산 전투', '한강 전투', '백두산 해전'],
+          answer: 0,
+          explanation: '정답은 「명량 해전」이에요! 물살이 매우 세찬 울돌목 바다의 특징을 지혜롭게 활용해 기적 같은 승리를 거두었어요.',
+          explanationEn: 'The Battle of Myeongnyang took place at the Uldolmok Strait with fast swirling currents.'
+        },
+        {
+          type: 'OX 퀴즈',
+          question: '5. 이순신 장군이 전쟁 중 7년 동안 매일 날씨와 전쟁 이야기, 백성과 어머니를 향한 마음을 기록한 책은 『난중일기』이다.',
+          questionEn: 'True or False: Nanjung Ilgi is the diary Admiral Yi wrote daily for 7 years during the war.',
+          options: ['O (맞아요!)', 'X (아니에요!)'],
+          answer: 0,
+          explanation: '맞아요(O)! 『난중일기』는 오늘날 세계에서도 그 가치를 인정받은 소중한 유네스코 세계기록유산이에요.',
+          explanationEn: 'True! Nanjung Ilgi is recognized as a UNESCO Memory of the World treasure.'
+        }
+      ];
+
+      /* ---------------------------------------------------------
+       * 6. 상태 관리 변수
+       * --------------------------------------------------------- */
+      const state = {
+        activeTab: 'story',
+        storyIndex: 0,
+        discoveredParts: new Set(),
+        xrayMode: false,
+        activeShipPart: null,
+        battleStage: 'init',
+        quizIndex: 0,
+        quizScore: 0,
+        quizAnswered: false
+      };
+
+      /* ---------------------------------------------------------
+       * 7. 상단 내비게이션 & 영어/소리 토글 초기화
+       * --------------------------------------------------------- */
+      function initHeaderControls() {
+        const tabs = document.querySelectorAll('.nav-tab');
+        const panels = {
+          story: document.getElementById('panel-story'),
+          ship: document.getElementById('panel-ship'),
+          battle: document.getElementById('panel-battle'),
+          quiz: document.getElementById('panel-quiz')
+        };
+
+        function setTab(tabName) {
+          state.activeTab = tabName;
+          tabs.forEach(btn => {
+            const isTarget = btn.dataset.tab === tabName;
+            btn.classList.toggle('active', isTarget);
+            if (isTarget) {
+              btn.classList.add('bg-sand', 'text-navy', 'shadow-sm');
+              btn.classList.remove('text-sand/85', 'hover:bg-white/10');
+            } else {
+              btn.classList.remove('bg-sand', 'text-navy', 'shadow-sm');
+              btn.classList.add('text-sand/85', 'hover:bg-white/10');
+            }
+          });
+
+          Object.keys(panels).forEach(key => {
+            panels[key].classList.toggle('active', key === tabName);
+          });
+        }
+
+        tabs.forEach(btn => {
+          btn.addEventListener('click', () => {
+            SoundEngine.click();
+            setTab(btn.dataset.tab);
+          });
+        });
+
+        // 초기 스타일 적용
+        setTab('story');
+
+        // 퀴즈 완료 화면의 '거북선 다시 보기' 버튼 연동
+        const gotoShipBtn = document.getElementById('quiz-goto-ship-btn');
+        if (gotoShipBtn) {
+          gotoShipBtn.addEventListener('click', () => {
+            SoundEngine.click();
+            setTab('ship');
+          });
+        }
+
+        // 영어 뜻 보기 토글 (기본 OFF)
+        const enBtn = document.getElementById('toggle-english-btn');
+        const enStatus = document.getElementById('en-status');
+        const enDot = document.getElementById('en-dot');
+        enBtn.addEventListener('click', () => {
+          SoundEngine.click();
+          const isOn = document.body.classList.toggle('show-english');
+          enBtn.setAttribute('aria-pressed', String(isOn));
+          enStatus.textContent = isOn ? 'ON' : 'OFF';
+          enDot.classList.toggle('bg-brass', isOn);
+          enDot.classList.toggle('bg-sand/50', !isOn);
+          enBtn.classList.toggle('border-brass', isOn);
+        });
+
+        // 효과음 토글
+        const soundBtn = document.getElementById('toggle-sound-btn');
+        const soundIcon = document.getElementById('sound-icon');
+        soundBtn.addEventListener('click', () => {
+          SoundEngine.enabled = !SoundEngine.enabled;
+          soundBtn.setAttribute('aria-pressed', String(SoundEngine.enabled));
+          soundIcon.textContent = SoundEngine.enabled ? '🔊' : '🔇';
+          if (SoundEngine.enabled) SoundEngine.click();
+        });
+      }
+
+      /* ---------------------------------------------------------
+       * 8. 탭 1: 이순신 장군 이야기 렌더링
+       * --------------------------------------------------------- */
+      function initStorySection() {
+        const listEl = document.getElementById('timeline-list');
+
+        function renderStory(idx) {
+          state.storyIndex = idx;
+          const item = STORY_DATA[idx];
+
+          // 좌측 리스트 하이라이트 업데이트
+          listEl.querySelectorAll('.timeline-item').forEach((btn, i) => {
+            const active = i === idx;
+            btn.className = active
+              ? 'timeline-item shrink-0 lg:shrink w-40 lg:w-full text-left p-3 rounded-xl border-2 border-navy bg-navy text-sand shadow-sm transition-all cursor-pointer flex items-center gap-2.5'
+              : 'timeline-item shrink-0 lg:shrink w-40 lg:w-full text-left p-3 rounded-xl border border-mist bg-sand hover:bg-hanji text-ink transition-all cursor-pointer flex items-center gap-2.5';
+
+            const numEl = btn.querySelector('.step-circle');
+            numEl.className = active
+              ? 'step-circle w-7 h-7 rounded-full bg-brass text-navy font-bold text-xs flex items-center justify-center shrink-0'
+              : 'step-circle w-7 h-7 rounded-full bg-navy/10 text-navy font-bold text-xs flex items-center justify-center shrink-0';
+          });
+
+          document.getElementById('story-step-badge').textContent = `${idx + 1} / ${STORY_DATA.length}`;
+          document.getElementById('story-svg-box').innerHTML = item.svg;
+          document.getElementById('story-era').textContent = item.era;
+          document.getElementById('story-era-en').textContent = item.eraEn;
+          document.getElementById('story-title').textContent = item.title;
+          document.getElementById('story-title-en').textContent = item.titleEn;
+          document.getElementById('story-quote').textContent = item.quote;
+          document.getElementById('story-body').textContent = item.body;
+          document.getElementById('story-body-en').textContent = item.bodyEn;
+
+          const vocabGrid = document.getElementById('story-vocab-grid');
+          vocabGrid.innerHTML = item.vocab.map(v => `
+            <div class="bg-sand/90 rounded-lg p-2.5 border border-mist">
+              <div class="flex items-baseline gap-1.5 flex-wrap">
+                <span class="font-bold text-sm text-navy">📌 ${v.word}</span>
+                <span class="en-gloss text-xs font-semibold text-celadon">(${v.en})</span>
+              </div>
+              <p class="text-xs sm:text-[13px] text-wood mt-1 leading-snug">${v.meaning}</p>
+            </div>
+          `).join('');
+        }
+
+        // 타임라인 버튼 5개 생성
+        listEl.innerHTML = STORY_DATA.map((item, idx) => `
+          <button type="button" class="timeline-item" data-idx="${idx}">
+            <span class="step-circle">${idx + 1}</span>
+            <div class="min-w-0">
+              <div class="text-[11px] opacity-75 leading-tight">${item.era.split(' ')[0]}</div>
+              <div class="font-bold text-sm truncate">${item.shortTitle}</div>
+            </div>
+          </button>
+        `).join('');
+
+        listEl.querySelectorAll('.timeline-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            SoundEngine.click();
+            renderStory(Number(btn.dataset.idx));
+          });
+        });
+
+        renderStory(0);
+      }
+
+      /* ---------------------------------------------------------
+       * 9. 탭 2: 거북선 비밀 탐험 인터랙션
+       * --------------------------------------------------------- */
+      function initShipSection() {
+        const stage = document.getElementById('ship-svg-stage');
+        const xrayBtn = document.getElementById('toggle-xray-btn');
+        const xrayLabel = document.getElementById('xray-label');
+        const dragonFx = document.getElementById('dragon-fx-group');
+        const quickContainer = document.getElementById('ship-quick-buttons');
+        const progressPill = document.getElementById('ship-progress-pill');
+        const masterBanner = document.getElementById('ship-master-banner');
+
+        let dragonTimer = null;
+
+        function setXray(on) {
+          state.xrayMode = on;
+          stage.classList.toggle('xray-on', on);
+          stage.classList.toggle('xray-off', !on);
+          xrayBtn.setAttribute('aria-pressed', String(on));
+          xrayLabel.textContent = on ? '겉모습 보기 (투시 끄기)' : '투시 모드 (안쪽 보기)';
+          xrayBtn.classList.toggle('bg-celadon', on);
+          xrayBtn.classList.toggle('bg-navy', !on);
+        }
+
+        xrayBtn.addEventListener('click', () => {
+          SoundEngine.click();
+          setXray(!state.xrayMode);
+        });
+
+        // 하단 6개 빠른 선택 버튼 생성
+        quickContainer.innerHTML = Object.entries(SHIP_PARTS).map(([key, info]) => `
+          <button type="button" data-part="${key}"
+            class="ship-quick-btn px-2 py-2 rounded-xl border border-mist bg-hanji hover:bg-navy/5 text-xs font-bold text-ink flex items-center justify-center gap-1 transition-all cursor-pointer">
+            <span class="check-mark text-brass">○</span>
+            <span>${info.num}. ${info.short}</span>
+          </button>
+        `).join('');
+
+        function selectShipPart(partKey) {
+          const info = SHIP_PARTS[partKey];
+          if (!info) return;
+
+          state.activeShipPart = partKey;
+          const isNew = !state.discoveredParts.has(partKey);
+          state.discoveredParts.add(partKey);
+
+          if (partKey === 'dragon') {
+            SoundEngine.cannon();
+            // 용머리 연기 및 불꽃 효과 재생
+            dragonFx.classList.remove('opacity-0');
+            dragonFx.classList.add('dragon-smoke-active');
+            clearTimeout(dragonTimer);
+            dragonTimer = setTimeout(() => {
+              dragonFx.classList.add('opacity-0');
+              dragonFx.classList.remove('dragon-smoke-active');
+            }, 3400);
+          } else {
+            isNew ? SoundEngine.discover() : SoundEngine.click();
+          }
+
+          // 6번(2층 내부 구조) 선택 시 투시 모드 자동 ON, 외형 부위 선택 시 필요하면 유지/안내
+          if (partKey === 'interior' && !state.xrayMode) {
+            setXray(true);
+          } else if (partKey !== 'interior' && state.xrayMode && (partKey === 'roof' || partKey === 'cannons')) {
+            setXray(false);
+          }
+
+          // SVG 부위 강조 하이라이트 갱신
+          ['dragon', 'roof', 'cannons', 'oars', 'hull', 'interior'].forEach(k => {
+            const el = document.getElementById(`part-${k}`);
+            if (el) el.classList.toggle('part-highlight', k === partKey);
+          });
+
+          // 핀 스타일 업데이트
+          document.querySelectorAll('.ship-hotspot').forEach(pin => {
+            const k = pin.dataset.part;
+            const bg = pin.querySelector('.hotspot-bg');
+            const ring = pin.querySelector('.hotspot-ring');
+            if (k === partKey) {
+              bg.setAttribute('fill', '#1E3A5F');
+              ring.setAttribute('fill', '#C19249');
+            } else if (state.discoveredParts.has(k)) {
+              bg.setAttribute('fill', '#3A7D7C');
+              ring.setAttribute('fill', '#3A7D7C');
+            }
+          });
+
+          // 상세 설명 카드 업데이트
+          document.getElementById('ship-part-badge').textContent = `비밀 ${info.num} / 6`;
+          document.getElementById('ship-part-icon').textContent = info.icon;
+          document.getElementById('ship-part-title').textContent = info.title;
+          document.getElementById('ship-part-title-en').textContent = info.titleEn;
+          document.getElementById('ship-part-desc').textContent = info.desc;
+          document.getElementById('ship-part-desc-en').textContent = info.descEn;
+          document.getElementById('ship-fact-text').textContent = info.fact;
+
+          // 진행도 업데이트
+          const foundCount = state.discoveredParts.size;
+          progressPill.textContent = `발견한 비밀 ${foundCount} / 6`;
+
+          // 퀵 버튼 상태 갱신
+          quickContainer.querySelectorAll('.ship-quick-btn').forEach(btn => {
+            const k = btn.dataset.part;
+            const discovered = state.discoveredParts.has(k);
+            const active = k === partKey;
+            btn.querySelector('.check-mark').textContent = discovered ? '✔' : '○';
+            btn.className = active
+              ? 'ship-quick-btn px-2 py-2 rounded-xl border-2 border-navy bg-navy text-sand text-xs font-bold flex items-center justify-center gap-1 transition-all cursor-pointer'
+              : discovered
+                ? 'ship-quick-btn px-2 py-2 rounded-xl border border-celadon/50 bg-celadon/10 text-navy text-xs font-bold flex items-center justify-center gap-1 transition-all cursor-pointer'
+                : 'ship-quick-btn px-2 py-2 rounded-xl border border-mist bg-hanji hover:bg-navy/5 text-xs font-bold text-ink flex items-center justify-center gap-1 transition-all cursor-pointer';
+          });
+
+          // 6개 모두 발견 시 마스터 축하 배너!
+          if (foundCount === 6 && isNew) {
+            SoundEngine.fanfare();
+            masterBanner.classList.remove('hidden');
+            setTimeout(() => {
+              masterBanner.classList.remove('animate-bounce');
+            }, 3000);
+          }
+        }
+
+        // SVG 핫스팟 & 퀵 버튼 클릭 리스너 연결
+        document.querySelectorAll('.ship-hotspot').forEach(pin => {
+          pin.addEventListener('click', () => selectShipPart(pin.dataset.part));
+        });
+
+        quickContainer.querySelectorAll('.ship-quick-btn').forEach(btn => {
+          btn.addEventListener('click', () => selectShipPart(btn.dataset.part));
+        });
+      }
+
+      /* ---------------------------------------------------------
+       * 10. 탭 3: 학익진 전술 작전판 시뮬레이션
+       * --------------------------------------------------------- */
+      function initBattleSection() {
+        const btn1 = document.getElementById('btn-battle-1');
+        const btn2 = document.getElementById('btn-battle-2');
+        const btn3 = document.getElementById('btn-battle-3');
+        const btnReset = document.getElementById('btn-battle-reset');
+        const wingGuide = document.getElementById('wing-guide-layer');
+        const fxLayer = document.getElementById('cannon-fx-layer');
+        const victoryBanner = document.getElementById('battle-victory-banner');
+
+        function applyFleetPositions(stageKey) {
+          const data = BATTLE_POSITIONS[stageKey];
+          state.battleStage = stageKey;
+
+          data.joseon.forEach((pos, idx) => {
+            const el = document.getElementById(`joseon-${idx}`);
+            if (el) el.style.transform = `translate(${pos.x}px, ${pos.y}px) rotate(${pos.r}deg)`;
+          });
+
+          data.enemy.forEach((pos, idx) => {
+            const el = document.getElementById(`enemy-${idx}`);
+            if (el) el.style.transform = `translate(${pos.x}px, ${pos.y}px) rotate(${pos.r}deg)`;
+          });
+
+          document.getElementById('battle-phase-badge').textContent = data.badge;
+          document.getElementById('battle-info-title').textContent = data.title;
+          document.getElementById('battle-info-desc').textContent = data.desc;
+          document.getElementById('battle-info-en').textContent = data.en;
+
+          // 날개 가이드 표시
+          wingGuide.style.opacity = (stageKey === 'step2' || stageKey === 'step3') ? '1' : '0';
+          victoryBanner.classList.toggle('hidden', stageKey !== 'step3');
+        }
+
+        function setButtonVisual(btn, status) {
+          // status: 'active' | 'done' | 'locked'
+          if (status === 'active') {
+            btn.disabled = false;
+            btn.className = 'battle-step-btn w-full text-left px-4 py-3 rounded-xl border-2 border-navy bg-navy text-sand font-bold text-sm sm:text-[15px] flex items-center justify-between shadow-sm hover:opacity-95 transition-all cursor-pointer';
+          } else if (status === 'done') {
+            btn.disabled = true;
+            btn.className = 'battle-step-btn w-full text-left px-4 py-3 rounded-xl border-2 border-celadon/40 bg-celadon/15 text-navy font-bold text-sm sm:text-[15px] flex items-center justify-between transition-all cursor-default';
+          } else {
+            btn.disabled = true;
+            btn.className = 'battle-step-btn w-full text-left px-4 py-3 rounded-xl border-2 border-mist bg-hanji text-wood/55 font-bold text-sm sm:text-[15px] flex items-center justify-between transition-all cursor-not-allowed';
+          }
+        }
+
+        function fireCannonVolley() {
+          fxLayer.innerHTML = '';
+          const jShips = BATTLE_POSITIONS.step2.joseon;
+          const eShips = BATTLE_POSITIONS.step2.enemy;
+
+          jShips.forEach((ship, i) => {
+            const target = eShips[i % eShips.length];
+            const delay = i * 95;
+
+            setTimeout(() => {
+              if (i % 2 === 0) SoundEngine.cannon();
+
+              // 포탄 궤적 선 (부드러운 곡선)
+              const midX = (ship.x + target.x) / 2;
+              const midY = Math.min(ship.y, target.y) - 24;
+              const ns = 'http://www.w3.org/2000/svg';
+
+              const arc = document.createElementNS(ns, 'path');
+              arc.setAttribute('d', `M${ship.x} ${ship.y} Q${midX} ${midY} ${target.x} ${target.y}`);
+              arc.setAttribute('fill', 'none');
+              arc.setAttribute('stroke', '#C44D3A');
+              arc.setAttribute('stroke-width', '2.5');
+              arc.setAttribute('stroke-dasharray', '6 4');
+              arc.setAttribute('opacity', '0.85');
+              fxLayer.appendChild(arc);
+
+              // 물보라 & 폭발 링
+              const splash = document.createElementNS(ns, 'circle');
+              splash.setAttribute('cx', target.x);
+              splash.setAttribute('cy', target.y);
+              splash.setAttribute('r', '16');
+              splash.setAttribute('fill', 'none');
+              splash.setAttribute('stroke', '#FFFDF9');
+              splash.setAttribute('stroke-width', '3.5');
+              splash.classList.add('splash-ring');
+              fxLayer.appendChild(splash);
+
+              const burst = document.createElementNS(ns, 'circle');
+              burst.setAttribute('cx', target.x);
+              burst.setAttribute('cy', target.y);
+              burst.setAttribute('r', '10');
+              burst.setAttribute('fill', '#E88B3E');
+              burst.classList.add('splash-ring');
+              fxLayer.appendChild(burst);
+            }, delay);
+          });
+
+          // 포격 후 적함 흐트러짐 및 승리 팡파르
+          setTimeout(() => {
+            applyFleetPositions('step3');
+            SoundEngine.fanfare();
+          }, 950);
+        }
+
+        function resetBattle() {
+          fxLayer.innerHTML = '';
+          applyFleetPositions('init');
+          setButtonVisual(btn1, 'active');
+          setButtonVisual(btn2, 'locked');
+          setButtonVisual(btn3, 'locked');
+        }
+
+        btn1.addEventListener('click', () => {
+          SoundEngine.discover();
+          applyFleetPositions('step1');
+          setButtonVisual(btn1, 'done');
+          setButtonVisual(btn2, 'active');
+        });
+
+        btn2.addEventListener('click', () => {
+          SoundEngine.discover();
+          applyFleetPositions('step2');
+          setButtonVisual(btn2, 'done');
+          setButtonVisual(btn3, 'active');
+        });
+
+        btn3.addEventListener('click', () => {
+          setButtonVisual(btn3, 'done');
+          fireCannonVolley();
+        });
+
+        btnReset.addEventListener('click', () => {
+          SoundEngine.click();
+          resetBattle();
+        });
+
+        resetBattle();
+      }
+
+      /* ---------------------------------------------------------
+       * 11. 탭 4: 도전! 수군 퀴즈 & 임명장 발급
+       * --------------------------------------------------------- */
+      function initQuizSection() {
+        const playView = document.getElementById('quiz-play-view');
+        const resultView = document.getElementById('quiz-result-view');
+        const optionsEl = document.getElementById('quiz-options');
+        const fbBox = document.getElementById('quiz-feedback');
+        const nextBtn = document.getElementById('quiz-next-btn');
+        const retryBtn = document.getElementById('quiz-retry-btn');
+
+        function renderQuestion() {
+          const q = QUIZ_DATA[state.quizIndex];
+          state.quizAnswered = false;
+
+          document.getElementById('quiz-counter').textContent = `문제 ${state.quizIndex + 1} / ${QUIZ_DATA.length}`;
+          document.getElementById('quiz-type-badge').textContent = q.type;
+          document.getElementById('quiz-progress-bar').style.width = `${((state.quizIndex + 1) / QUIZ_DATA.length) * 100}%`;
+          document.getElementById('quiz-score-live').textContent = `점수: ${state.quizScore * 20}점`;
+
+          document.getElementById('quiz-question').textContent = q.question;
+          document.getElementById('quiz-question-en').textContent = q.questionEn;
+          fbBox.classList.add('hidden');
+
+          optionsEl.innerHTML = q.options.map((opt, idx) => `
+            <button type="button" data-idx="${idx}"
+              class="quiz-opt-btn p-4 rounded-xl border-2 border-mist bg-hanji/70 hover:border-navy hover:bg-navy/5 text-left font-bold text-base text-ink transition-all cursor-pointer flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-sand border border-mist text-navy text-xs font-extrabold flex items-center justify-center shrink-0">
+                ${q.type === 'OX 퀴즈' ? (idx === 0 ? 'O' : 'X') : idx + 1}
+              </span>
+              <span>${opt}</span>
+            </button>
+          `).join('');
+
+          optionsEl.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+            btn.addEventListener('click', () => handleAnswer(Number(btn.dataset.idx)));
+          });
+        }
+
+        function handleAnswer(selectedIdx) {
+          if (state.quizAnswered) return;
+          state.quizAnswered = true;
+
+          const q = QUIZ_DATA[state.quizIndex];
+          const isCorrect = selectedIdx === q.answer;
+          if (isCorrect) {
+            state.quizScore++;
+            SoundEngine.correct();
+          } else {
+            SoundEngine.wrong();
+          }
+
+          document.getElementById('quiz-score-live').textContent = `점수: ${state.quizScore * 20}점`;
+
+          // 모든 버튼 상태 업데이트
+          optionsEl.querySelectorAll('.quiz-opt-btn').forEach((btn, idx) => {
+            btn.disabled = true;
+            btn.classList.remove('cursor-pointer', 'hover:border-navy', 'hover:bg-navy/5');
+            if (idx === q.answer) {
+              btn.className = 'quiz-opt-btn p-4 rounded-xl border-2 border-celadon bg-celadon/15 text-left font-bold text-base text-navy flex items-center gap-3';
+            } else if (idx === selectedIdx && !isCorrect) {
+              btn.className = 'quiz-opt-btn p-4 rounded-xl border-2 border-dancheong bg-dancheong/10 text-left font-bold text-base text-dancheong flex items-center gap-3';
+            } else {
+              btn.className = 'quiz-opt-btn p-4 rounded-xl border border-mist bg-hanji/40 text-left font-medium text-base text-wood/50 flex items-center gap-3';
+            }
+          });
+
+          // 피드백 카드 표시
+          fbBox.classList.remove('hidden');
+          fbBox.className = isCorrect
+            ? 'rounded-xl p-4 border-2 border-celadon/50 bg-celadon/10 transition-all'
+            : 'rounded-xl p-4 border-2 border-dancheong/40 bg-dancheong/5 transition-all';
+
+          document.getElementById('quiz-fb-icon').textContent = isCorrect ? '🎉' : '💡';
+          document.getElementById('quiz-fb-title').textContent = isCorrect ? '정답이에요! 정말 훌륭해요!' : '아쉬워요! 정답을 확인해 볼까요?';
+          document.getElementById('quiz-fb-title').className = isCorrect ? 'font-bold text-base mb-1 text-celadon' : 'font-bold text-base mb-1 text-dancheong';
+          document.getElementById('quiz-fb-desc').textContent = q.explanation;
+          document.getElementById('quiz-fb-en').textContent = q.explanationEn;
+
+          nextBtn.textContent = (state.quizIndex === QUIZ_DATA.length - 1)
+            ? '🏅 명예 임명장 받기'
+            : '다음 문제 →';
+        }
+
+        function spawnConfetti() {
+          const layer = document.getElementById('confetti-layer');
+          layer.innerHTML = '';
+          const colors = ['#1E3A5F', '#3A7D7C', '#C19249', '#C44D3A', '#E5C07B'];
+          for (let i = 0; i < 36; i++) {
+            const piece = document.createElement('div');
+            piece.className = 'confetti-piece';
+            piece.style.left = `${Math.random() * 100}%`;
+            piece.style.top = `${-10 - Math.random() * 30}px`;
+            piece.style.backgroundColor = colors[i % colors.length];
+            piece.style.animationDelay = `${Math.random() * 0.9}s`;
+            piece.style.animationDuration = `${1.9 + Math.random() * 1.1}s`;
+            layer.appendChild(piece);
+          }
+        }
+
+        function showCertificate() {
+          playView.classList.add('hidden');
+          resultView.classList.remove('hidden');
+          SoundEngine.fanfare();
+          spawnConfetti();
+
+          const score = state.quizScore;
+          document.getElementById('cert-score-text').textContent = `총 ${QUIZ_DATA.length}문제 중 ${score}문제 정답! (${score * 20}점)`;
+
+          let rank = '「명예 조선 수군 탐험가」';
+          if (score === 5) rank = '「명예 조선 수군 통제사」';
+          else if (score >= 3) rank = '「명예 조선 수군 대장」';
+          document.getElementById('cert-rank-title').textContent = rank;
+
+          const today = new Date();
+          const dateStr = `${today.getFullYear()}년 ${today.getMonth() + 1}월 ${today.getDate()}일`;
+          document.getElementById('cert-date').textContent = dateStr;
+        }
+
+        nextBtn.addEventListener('click', () => {
+          SoundEngine.click();
+          if (state.quizIndex < QUIZ_DATA.length - 1) {
+            state.quizIndex++;
+            renderQuestion();
+          } else {
+            showCertificate();
+          }
+        });
+
+        retryBtn.addEventListener('click', () => {
+          SoundEngine.click();
+          state.quizIndex = 0;
+          state.quizScore = 0;
+          resultView.classList.add('hidden');
+          playView.classList.remove('hidden');
+          renderQuestion();
+        });
+
+        renderQuestion();
+      }
+
+      /* ---------------------------------------------------------
+       * 12. 앱 전체 초기화 (DOMContentLoaded / window.onload 안전 실행)
+       * --------------------------------------------------------- */
+      function bootstrap() {
+        try {
+          initHeaderControls();
+          initStorySection();
+          initShipSection();
+          initBattleSection();
+          initQuizSection();
+        } catch (err) {
+          console.error('학습 앱 초기화 중 오류 발생:', err);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootstrap);
+      } else {
+        bootstrap();
+      }
+    })();
+  </script>
+</body>
+</html>
+```
