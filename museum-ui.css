@@ -1,0 +1,257 @@
+
+/* Learning-first museum. Enhancement only: without JS, the original layout remains available. */
+html.museum-modern{--yi-ink:#24333b;--yi-deep:#173b56;--yi-teal:#397670;--yi-paper:#fffdf8;--yi-bg:#f8f7f2;--yi-line:#dfe5e1;--yi-gold:#a18347;scroll-behavior:auto;overflow:hidden}
+html.museum-modern body{margin:0;padding:0;width:100%;height:100vh;height:100dvh;overflow:hidden;display:block;background:var(--yi-bg);color:var(--yi-ink);font-family:"Noto Sans KR",system-ui,sans-serif}
+.museum-modern #app-stage{width:100%;max-width:none;height:100vh;height:100dvh;min-height:0;margin:0;display:flex;flex-direction:column;overflow:hidden;border:0;border-radius:0;box-shadow:none;background:var(--yi-bg)}
+.museum-modern #app-stage:fullscreen{width:100%;height:100%;border:0}
+.museum-modern #app-stage .museum-header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px clamp(14px,3vw,36px);min-height:56px;flex:0 0 auto;background:#fffdf8;color:var(--yi-deep);border:0;border-bottom:1px solid var(--yi-line);z-index:5}
+.museum-modern .museum-header>div:first-child{gap:8px;min-width:0}
+.museum-modern .museum-header>div:first-child>div:first-child{width:34px;height:34px;border:0;border-radius:10px;background:#eaf0ed}
+.museum-modern .museum-header>div:first-child>div:first-child svg{width:23px;height:23px}
+.museum-modern .museum-header>div:first-child>div:first-child svg path:first-child{stroke:#397670}
+.museum-modern .museum-header>div:first-child>div:first-child svg path:not(:first-child){stroke:#173b56}
+.museum-modern .museum-header>div:first-child>div:first-child svg circle{fill:#173b56}
+.museum-modern .museum-header h1{font-family:inherit;font-size:16px;font-weight:750;color:var(--yi-deep);line-height:1.35;letter-spacing:-.04em}
+.museum-modern .museum-header h1+p{display:none}
+.yi-menu-toggle,.yi-icon-button,.yi-nav-button,.yi-scene-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:8px 12px;border:1px solid #dce3df;border-radius:10px;background:#fffdf8;color:var(--yi-deep);font:650 13px/1.35 "Noto Sans KR",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.yi-menu-toggle svg,.yi-icon-button svg,.yi-nav-button svg{width:18px;height:18px;flex:none}
+.yi-menu-toggle:hover,.yi-icon-button:hover,.yi-scene-button:hover{background:#edf3ee}
+.yi-menu-toggle:focus-visible,.yi-icon-button:focus-visible,.yi-nav-button:focus-visible,.yi-scene-button:focus-visible{outline:3px solid #397670;outline-offset:2px}
+.yi-menu-toggle{border-radius:999px;white-space:nowrap}
+.museum-modern #app-stage>main{flex:1 1 0!important;min-height:0!important;min-width:0;display:block!important;position:relative;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain;scrollbar-gutter:stable;padding:clamp(10px,2vw,24px) clamp(12px,3vw,36px)!important}
+.museum-modern .tab-panel{width:100%;max-width:1300px;margin-inline:auto;min-height:0!important;height:auto!important;animation:none!important;min-width:0}
+.museum-modern .tab-panel[hidden],.museum-modern [hidden]{display:none!important}
+.museum-modern .tab-panel.active{display:flex}
+.museum-modern #panel-story>div,.museum-modern #panel-ship>div,.museum-modern #panel-battle>div{min-width:0;flex-shrink:1}
+.museum-modern #panel-story>div:last-child,.museum-modern #ship-detail-card,.museum-modern #panel-battle>div:last-child>div:last-child,.museum-modern #quiz-play-view>div:nth-child(2){overflow:visible!important;box-shadow:none}
+.museum-modern .activity-page,.museum-modern #panel-lab .sl-shell{width:100%;height:auto!important;min-height:0;overflow:visible!important;padding:0!important}
+.museum-modern #app-stage :is(.shadow-card,.shadow-museum){box-shadow:none}
+.museum-modern #app-stage :is(h2,h3){font-family:"Noto Sans KR",system-ui,sans-serif;letter-spacing:-.035em;line-height:1.32;font-weight:750}
+.museum-modern #app-stage .museum-model-note{border:0;background:#f5f1e5;font-size:12px;line-height:1.55;padding:7px 12px;color:#665738}
+.museum-modern .museum-source-note,.museum-modern .activity-source-box,.museum-modern #panel-lab .sl-source{font-size:12px;margin-top:6px;padding:6px 10px;border:1px solid #dfe5e1;border-radius:9px;background:#fffdf8;line-height:1.65}
+.museum-modern .museum-source-note summary,.museum-modern .activity-source-box summary,.museum-modern #panel-lab .sl-source summary{min-height:32px;display:list-item;padding:7px 0;color:#376e68;font-weight:650}
+.museum-modern .museum-source-note a{word-break:break-word}
+.yi-bottom{flex:0 0 auto;display:grid;grid-template-columns:minmax(82px,1fr) minmax(0,1.3fr) minmax(82px,1fr);align-items:center;gap:10px;padding:7px clamp(12px,3vw,36px) calc(7px + env(safe-area-inset-bottom,0px));background:#fffdf8;border-top:1px solid var(--yi-line);z-index:5}
+.yi-bottom .yi-nav-button{justify-self:start;min-width:85px;white-space:nowrap}
+.yi-bottom .yi-nav-button:last-child{justify-self:end;background:var(--yi-deep);color:#fff;border-color:var(--yi-deep);border-radius:999px}
+.yi-bottom .yi-nav-button:disabled{opacity:.42;cursor:default}
+.yi-bottom-status{text-align:center;min-width:0}
+.yi-chapter-count{font-size:10px;font-weight:650;letter-spacing:.1em;color:#6c7d77;white-space:nowrap}
+.yi-scene-name{color:#173b56;font-size:12px;font-weight:700;line-height:1.35;overflow-wrap:break-word}
+.yi-progress-track{display:block;width:min(100%,170px);height:3px;background:#e4e9e5;border-radius:4px;margin:4px auto 0;overflow:hidden}
+.yi-progress-track>i{display:block;height:100%;width:12.5%;background:#a18347;border-radius:4px;transition:none}
+.yi-menu-dialog{position:fixed;inset:auto 0 0 auto;margin:0;width:min(430px,100%);height:100%;height:100dvh;max-height:100%;max-width:100%;border:0;border-left:1px solid #dfe5e1;padding:20px;background:#fffdf8;color:#173b56;overflow-y:auto;box-shadow:0 0 40px #173b5626}
+.yi-menu-dialog::backdrop{background:#112b3b75}
+.yi-menu-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.yi-menu-head h2{font-size:22px;font-weight:750;margin:0;color:#173b56}
+.yi-menu-head p{font-size:12px;color:#657872;margin:3px 0 0}
+.museum-modern #app-stage .yi-menu-dialog .museum-nav{display:grid;grid-template-columns:1fr!important;gap:5px;padding:0;overflow:visible;background:transparent;border:0;border-radius:0}
+.museum-modern #app-stage .yi-menu-dialog .museum-nav>.nav-tab{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;justify-content:stretch;min-height:49px;min-width:0;width:100%;text-align:left;white-space:normal;padding:10px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:#243b44;font-size:14px;box-shadow:none}
+.museum-modern #app-stage .yi-menu-dialog .museum-nav>.nav-tab[aria-selected="true"]{color:#173b56;background:#eaf1eb;border-color:#cbdcd3}
+.museum-modern #app-stage .yi-menu-dialog .museum-nav>.nav-tab[aria-selected="false"]:hover{background:#f2f5ef}
+.yi-menu-number{font-size:11px;color:#8b784f;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.yi-menu-arrow{font-size:18px;font-weight:400;color:#597970}
+.museum-modern #app-stage .yi-menu-dialog .museum-tools{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:15px;border-top:1px solid #e0e5df}
+.museum-modern .yi-menu-dialog .museum-tools>button{background:#edf2ed;color:#173b56;border:1px solid #d2ddd5;min-height:44px;height:auto;width:auto;padding:8px 12px;font-size:13px}
+.museum-modern .yi-menu-dialog #en-status{background:#173b5616;color:#173b56}
+.museum-modern .yi-menu-dialog #en-dot{background:#94aca0}
+.museum-modern .yi-menu-dialog #toggle-english-btn[aria-pressed=true] #en-dot{background:#397670}
+.yi-scene-strip{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.yi-scene-button{padding:7px 10px;min-height:44px;font-size:12px;flex:1 1 auto}
+.yi-scene-button[aria-pressed=true]{background:#173b56;color:#fff;border-color:#173b56}
+.yi-scene-strip .yi-scene-button:disabled{opacity:.5}
+.museum-modern #panel-story{gap:12px}
+.museum-modern #panel-story .yi-story-sidebar{gap:7px}
+.museum-modern #panel-story .yi-story-card{gap:10px;padding:clamp(12px,2vw,22px)!important;background:#fffdf8;border-radius:16px;border:1px solid #dfe5e1}
+.museum-modern #timeline-list{min-width:0;overflow:visible!important;flex:0 0 auto!important;gap:6px}
+.museum-modern #timeline-list .timeline-item{box-shadow:none;border-radius:10px;min-height:44px}
+.museum-modern #story-svg-box{border:0;box-shadow:none;border-radius:12px;max-height:clamp(150px,34dvh,310px);aspect-ratio:16/10}
+.museum-modern #story-title{font-size:clamp(20px,2.4vw,30px);line-height:1.25}
+.museum-modern #story-quote{font-size:14px;line-height:1.55;font-family:"Gowun Batang","Noto Sans KR",serif;margin-top:2px;padding-block:6px}
+.museum-modern .yi-story-text{padding:9px 11px!important;background:transparent;border:0!important}
+.museum-modern #story-body{font-size:clamp(14px,1.35vw,17px);line-height:1.7}
+.museum-modern .yi-story-vocab{padding:10px!important;margin-top:0!important;border:0;background:#eff4ee}
+.museum-modern #story-vocab-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.museum-modern #story-vocab-grid>div{padding:7px;background:transparent;border:0}
+.museum-modern #story-vocab-grid p{font-size:12px;line-height:1.45}
+.museum-modern #panel-ship,.museum-modern #panel-battle{gap:12px}
+.museum-modern #panel-ship>.yi-visual-card,.museum-modern #panel-battle>.yi-visual-card{flex:1 1 60%;min-height:0!important;border-radius:16px;border-color:#dfe5e1}
+.museum-modern #panel-ship>.yi-detail-column,.museum-modern #panel-battle>.yi-detail-column{flex:1 1 40%;gap:9px}
+.museum-modern #ship-svg-stage,.museum-modern .yi-battle-stage{flex:0 0 auto!important;aspect-ratio:760/440;min-height:0;max-height:47dvh}
+.museum-modern #ship-svg-stage svg,.museum-modern .yi-battle-stage svg{width:100%;height:100%;object-fit:contain}
+.museum-modern #ship-detail-card,.museum-modern #panel-battle .yi-battle-controls,.museum-modern #panel-battle .yi-battle-info{padding:12px!important;border-color:#dfe5e1;border-radius:14px}
+.museum-modern #ship-part-title{font-size:clamp(19px,2vw,26px)}
+.museum-modern #ship-part-desc,.museum-modern #battle-info-desc{font-size:14px;line-height:1.65}
+.museum-modern #ship-fun-fact{margin-top:9px;padding:9px}
+.museum-modern #ship-quick-buttons{padding:5px;border:0;background:transparent;gap:5px}
+.museum-modern .ship-quick-btn{min-height:44px;border-radius:9px;font-size:12px}
+.museum-modern .ship-quick-btn span:last-child{word-break:keep-all}
+.museum-modern #toggle-xray-btn{min-height:44px}
+.museum-modern #panel-battle .battle-step-btn{min-height:44px;padding:8px 10px;font-size:13px}
+.museum-modern #panel-battle .yi-battle-controls .battle-step-btn>span:last-child{display:none}
+.museum-modern #btn-battle-reset{min-height:44px}
+.museum-modern #panel-battle .yi-battle-info>div:last-child{margin-top:8px;padding:9px;font-size:12px;line-height:1.55}
+.museum-modern .activity-heading{margin-bottom:9px;gap:10px}
+.museum-modern .activity-heading h2,.museum-modern #panel-lab h2{font-size:clamp(22px,2.7vw,32px);line-height:1.3}
+.museum-modern .activity-kicker,.museum-modern #panel-lab .sl-kicker{font-size:10px;letter-spacing:.1em;color:#687d72}
+.museum-modern .activity-heading p,.museum-modern #panel-lab p{font-size:14px;line-height:1.65}
+.museum-modern #panel-quotes .quote-grid{display:grid;grid-template-columns:minmax(0,1fr);max-width:730px;margin-inline:auto;gap:0}
+.museum-modern #panel-quotes .quote-face{min-height:clamp(210px,36dvh,310px);padding:clamp(16px,3vw,25px);gap:10px;border-radius:18px;box-shadow:none}
+.museum-modern #panel-quotes .quote-text{font-size:clamp(23px,3.2vw,35px);line-height:1.4}
+.museum-modern #panel-quotes .quote-back .quote-meaning{font-size:17px;line-height:1.65}
+.museum-modern #panel-quotes .quote-context{font-size:12px;padding:9px 3px;line-height:1.6}
+.museum-modern #panel-quotes .quote-practice{max-width:730px;margin:7px auto 0;padding:12px;border-radius:12px;background:#eff4ee;border:0}
+.museum-modern #panel-quotes .activity-source-box{max-width:730px;margin-inline:auto}
+.museum-modern #panel-lab .sl-head{margin-bottom:9px;gap:8px}
+.museum-modern #panel-lab .sl-card{border-color:#dfe5e1;box-shadow:none;padding:12px;border-radius:13px}
+.museum-modern #panel-lab .sl-intro{padding:10px 12px;margin-bottom:9px;border-radius:11px}
+.museum-modern #panel-lab .sl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.museum-modern #panel-lab .sl-card h3{font-size:clamp(15px,2vw,22px)}
+.museum-modern #panel-lab .sl-card h4{font-size:15px}
+.museum-modern #panel-lab .sl-tag{font-size:11px}
+.museum-modern #panel-lab .sl-vessel-views{margin:4px 0 9px}
+.museum-modern #panel-lab .sl-vessel-views svg{max-height:145px}
+.museum-modern #panel-lab figcaption{font-size:11px;line-height:1.4}
+.museum-modern #panel-lab select{font-size:13px;padding:5px 7px}
+.museum-modern #panel-lab .sl-controls{margin-top:10px;gap:7px}
+.museum-modern #panel-lab .sl-btn{font-size:13px;padding:8px 12px}
+.museum-modern #panel-lab .sl-result{margin-top:9px;padding:10px 12px;font-size:14px;line-height:1.55;min-height:0}
+.museum-modern #panel-lab .sl-note{font-size:12px;margin-top:7px;line-height:1.55}
+.museum-modern #panel-lab .sl-map-grid{grid-template-columns:minmax(0,1fr);max-width:900px;margin-inline:auto}
+.museum-modern #panel-lab .sl-history-grid{margin:0;gap:12px}
+.museum-modern #panel-lab .sl-coast-map{max-height:35dvh}
+.museum-modern #panel-lab .sl-tide-scene{max-height:37dvh}
+.museum-modern #panel-lab .sl-map-overview>svg{max-height:145px}
+.museum-modern #panel-lab .sl-battle-detail{padding:10px;margin-top:8px}
+.museum-modern #panel-lab .sl-tide-legend,.museum-modern #panel-lab .sl-range-labels{font-size:11px;margin-bottom:6px}
+.yi-prediction{border:1px solid #ccdcd4;border-radius:11px;margin:0 0 10px;padding:9px 12px;background:#f0f5ef;color:#173b56;min-width:0}
+.yi-prediction legend{font-size:13px;font-weight:750;padding:0 5px}
+.yi-prediction-choices{display:flex;flex-wrap:wrap;gap:6px}
+.yi-prediction-choices label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:5px 8px;border:1px solid #dce4dc;border-radius:8px;font-size:12px;background:#fffdf8;cursor:pointer}
+.yi-prediction-choices input{accent-color:#397670;width:16px;height:16px}
+.yi-prediction-choices label:has(input:checked){border-color:#397670;background:#e1eee5}
+#yi-prediction-hint{font-size:12px;margin:4px 0 0;color:#52665c;line-height:1.5}
+#yi-reflection{margin-top:7px;padding:9px 11px;border-left:3px solid #397670;background:#eef4ee;color:#23483c;border-radius:0 8px 8px 0;font-size:13px;line-height:1.6}
+.museum-modern #panel-build .build-layout{grid-template-columns:minmax(0,1fr);gap:10px;max-width:950px;margin-inline:auto}
+.museum-modern #panel-build[data-yi-scene="1"] .build-layout{grid-template-columns:minmax(0,1fr) minmax(270px,1fr)}
+.museum-modern #panel-build .build-stage{max-width:650px;border-radius:12px}
+.museum-modern #panel-build .build-stage svg{min-height:0;max-height:44dvh}
+.museum-modern #panel-build .build-palette{padding:8px;gap:6px}
+.museum-modern #panel-build .build-part{min-height:60px;font-size:12px;gap:2px;padding:6px 3px}
+.museum-modern #panel-build .build-instruction{padding:0 10px 9px;font-size:12px}
+.museum-modern #panel-build .build-slot{min-height:44px;min-width:44px;font-size:12px;padding:4px 7px}
+.museum-modern #panel-build .build-config{padding:12px;border-color:#dfe5e1}
+.museum-modern #panel-build .build-status{margin-top:8px;padding:9px 11px;min-height:0;font-size:13px}
+.museum-modern #panel-build .build-facts{margin-top:10px;gap:9px}
+.museum-modern #panel-build .build-config p,.museum-modern #panel-build .build-facts p{font-size:13px;line-height:1.55}
+.museum-modern #panel-build[data-yi-scene="1"] .build-stage svg{max-height:32dvh}
+.museum-modern #panel-build[data-yi-scene="1"] .build-slot{display:none!important}
+.museum-modern #panel-journal .journal-layout{display:grid;grid-template-columns:minmax(0,1fr);max-width:790px;width:100%;margin-inline:auto;gap:0}
+.museum-modern #panel-journal .journal-card{padding:clamp(13px,2.4vw,23px);border-color:#dfe5e1;box-shadow:none;border-radius:14px}
+.museum-modern #panel-journal .journal-preview{position:static;min-height:0}
+.museum-modern #panel-journal .journal-preview-body{min-height:8rem}
+.museum-modern #panel-journal .journal-field textarea{min-height:clamp(7rem,22dvh,13rem)}
+.museum-modern #panel-journal .journal-intro,.museum-modern #panel-journal .journal-prompt,.museum-modern #panel-journal .journal-note{font-size:13px;line-height:1.55}
+.museum-modern #panel-quiz{justify-content:flex-start;min-height:100%!important}
+.museum-modern #quiz-play-view{height:auto!important;justify-content:flex-start;gap:10px}
+.museum-modern #quiz-play-view>div{border-color:#dfe5e1;box-shadow:none;padding:clamp(11px,2vw,20px)}
+.museum-modern #quiz-question{font-size:clamp(19px,2.6vw,27px)}
+.museum-modern #quiz-options{gap:7px}
+.museum-modern #quiz-options .quiz-opt-btn{min-height:48px;padding:9px 11px;border-radius:10px;font-size:15px}
+.museum-modern #quiz-options[data-answered=true] [data-yi-answer=other]{display:none}
+.museum-modern #quiz-feedback{padding:12px;line-height:1.6}
+.museum-modern #quiz-next-btn{min-height:44px}
+.museum-modern #quiz-result-view{height:auto!important;max-width:800px;width:100%;overflow:visible!important}
+.museum-modern #app-stage button,.museum-modern #app-stage input,.museum-modern #app-stage select,.museum-modern #app-stage textarea{scroll-margin:12px}
+.museum-modern #app-stage .hotspot-ring{animation:none;opacity:.2}
+.museum-modern #app-stage .ship-float{animation:none}
+.museum-modern #app-stage .wave-slow,.museum-modern #app-stage .wave-mid{animation:none}
+@media(min-width:760px),(orientation:landscape) and (min-width:580px) and (max-height:600px){
+ .museum-modern #panel-story,.museum-modern #panel-ship,.museum-modern #panel-battle{flex-direction:row!important;align-items:flex-start}
+ .museum-modern #panel-story>.yi-story-sidebar{width:clamp(145px,22%,260px);flex:0 0 auto}
+ .museum-modern #timeline-list{display:flex;flex-direction:column;gap:7px}
+ .museum-modern #timeline-list .timeline-item{width:100%;flex:0 0 auto;padding:9px}
+ .museum-modern #panel-story>.yi-story-card{flex:1 1 auto}
+ .museum-modern #panel-ship>.yi-visual-card,.museum-modern #panel-battle>.yi-visual-card{width:auto}
+ .museum-modern #panel-ship>.yi-detail-column,.museum-modern #panel-battle>.yi-detail-column{width:auto}
+}
+@media(max-width:759px) and (orientation:portrait),(max-width:579px){
+ .museum-modern #app-stage .museum-header{min-height:52px;padding:4px 12px;gap:6px}
+ .museum-modern .museum-header h1{font-size:14px}
+ .yi-menu-toggle{padding:6px 10px;font-size:12px}
+ .museum-modern #app-stage>main{padding:10px 12px!important;scrollbar-gutter:auto}
+ .yi-bottom{grid-template-columns:minmax(70px,1fr) minmax(0,1.1fr) minmax(70px,1fr);gap:6px;padding-inline:10px}
+ .yi-bottom .yi-nav-button{min-width:70px;padding:7px 10px;font-size:12px}
+ .yi-chapter-count{font-size:9px}.yi-scene-name{font-size:11px}
+ .museum-modern #panel-story .yi-story-sidebar>div:first-child{padding:0}
+ .museum-modern #panel-story .yi-story-sidebar>div:first-child p{display:none}
+ .museum-modern #panel-story .yi-story-sidebar h2{font-size:16px}
+ .museum-modern #timeline-list{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:0}
+ .museum-modern #timeline-list .timeline-item{width:100%!important;min-width:0;min-height:44px;padding:5px;justify-content:center}
+ .museum-modern #timeline-list .timeline-item>div{display:none}
+ .museum-modern #timeline-list .step-circle{width:24px;height:24px}
+ .museum-modern #panel-story .yi-story-overview{display:flex;flex-direction:column;align-items:stretch;gap:7px}
+ .museum-modern #panel-story .yi-story-overview>div:nth-child(2){order:-1;gap:4px}
+ .museum-modern #story-svg-box{aspect-ratio:16/8;max-height:23dvh;min-height:112px}
+ .museum-modern #story-quote{font-size:12px;line-height:1.45}
+ .museum-modern #story-title{font-size:21px}
+ .museum-modern #panel-story .yi-story-card{gap:7px;padding:11px!important}
+ .museum-modern #story-body{font-size:14px;line-height:1.6}
+ .museum-modern .yi-story-text{padding:3px 0!important}
+ .museum-modern .yi-story-vocab{padding:8px!important}
+ .museum-modern #story-vocab-grid>div{padding:5px}
+ .museum-modern #story-vocab-grid p{font-size:11px}
+ .museum-modern #panel-ship,.museum-modern #panel-battle{gap:9px}
+ .museum-modern #ship-svg-stage,.museum-modern .yi-battle-stage{max-height:29dvh}
+ .museum-modern #panel-ship .yi-detail-column{display:flex;flex-direction:column}
+ .museum-modern #ship-quick-buttons{order:-1;grid-template-columns:repeat(3,minmax(0,1fr));padding:0}
+ .museum-modern #panel-ship>.yi-visual-card>div:first-child,.museum-modern #panel-battle>.yi-visual-card>div:first-child{padding:7px 9px;gap:5px}
+ .museum-modern #panel-ship h2,.museum-modern #panel-battle h2{font-size:14px}
+ .museum-modern #ship-progress-pill,#battle-phase-badge{font-size:10px;padding:3px 6px}
+ .museum-modern #toggle-xray-btn{font-size:11px;padding:6px 9px}
+ .museum-modern #ship-part-icon{font-size:16px}
+ .museum-modern #ship-part-title{font-size:19px}
+ .museum-modern #ship-part-desc,.museum-modern #battle-info-desc{font-size:14px}
+ .museum-modern #panel-battle .yi-battle-controls h3{font-size:15px}
+ .museum-modern #panel-battle .yi-battle-controls>p{font-size:12px}
+ .museum-modern #panel-battle .yi-battle-controls>div:last-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .museum-modern #panel-battle .battle-step-btn{font-size:11px;line-height:1.35;white-space:normal;padding:5px;justify-content:center;text-align:center}
+ .museum-modern #btn-battle-reset{grid-column:1/-1;width:auto;min-height:44px;margin:0}
+ .museum-modern #panel-quotes .quote-face{min-height:clamp(205px,34dvh,275px)}
+ .museum-modern #panel-quotes .quote-context{font-size:12px}
+ .museum-modern #panel-lab .sl-grid{gap:6px}
+ .museum-modern #panel-lab .sl-card{padding:8px}
+ .museum-modern #panel-lab .sl-card-head{gap:4px;align-items:flex-start;flex-wrap:wrap}
+ .museum-modern #panel-lab .sl-card h3{font-size:14px}
+ .museum-modern #panel-lab .sl-grid .sl-muted{font-size:12px}
+ .museum-modern #panel-lab .sl-vessel-views{grid-template-columns:1fr 1fr;gap:2px}
+ .museum-modern #panel-lab .sl-vessel-views figcaption{font-size:9px}
+ .museum-modern #panel-lab .sl-control-label{font-size:11px}
+ .museum-modern #panel-lab select{font-size:12px;min-height:44px;padding:4px}
+ .museum-modern #panel-lab .sl-controls{gap:5px}
+ .museum-modern #panel-lab .sl-force{font-size:12px}
+ .museum-modern #panel-lab .sl-history-grid{grid-template-columns:1fr;gap:8px}
+ .museum-modern #panel-lab .sl-map-overview>svg{max-height:110px}
+ .museum-modern #panel-lab .sl-coast-map{max-height:27dvh}
+ .museum-modern #panel-build[data-yi-scene="1"] .build-layout{grid-template-columns:1fr}
+ .museum-modern #panel-build[data-yi-scene="1"] .build-stage svg{max-height:20dvh}
+ .museum-modern #panel-build .build-slot{font-size:11px;padding:3px}
+ .museum-modern #panel-build .build-part .part-symbol{font-size:20px}
+ .museum-modern #panel-build .build-facts{grid-template-columns:1fr}
+ .museum-modern #panel-journal .journal-row{grid-template-columns:1fr 1fr;gap:8px}
+ .museum-modern #panel-journal .journal-field input,.museum-modern #panel-journal .journal-field select{min-width:0;width:100%;font-size:14px}
+ .museum-modern #quiz-options .quiz-opt-btn{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:560px){
+ .museum-modern #app-stage .museum-header{min-height:46px;padding-block:1px}
+ .museum-modern #app-stage>main{padding:8px 14px!important}
+ .yi-bottom{padding-block:2px calc(2px + env(safe-area-inset-bottom,0px))}
+ .museum-modern #story-svg-box{max-height:31dvh}
+ .museum-modern #ship-svg-stage,.museum-modern .yi-battle-stage{max-height:45dvh}
+ .museum-modern #panel-quotes .quote-face{min-height:175px}
+ .museum-modern #panel-build .build-stage svg{max-height:42dvh}
+}
+@media(prefers-reduced-motion:reduce){.museum-modern #app-stage *, .museum-modern #app-stage *::before,.museum-modern #app-stage *::after{scroll-behavior:auto!important}.museum-modern .tab-panel{animation:none!important}}
+
+/* Keep the journal in the shell's single, accessible scrolling region. */
+.museum-modern #panel-journal{overflow:visible!important;overscroll-behavior:auto;}

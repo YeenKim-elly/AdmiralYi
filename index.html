@@ -11,6 +11,7 @@
   <script src="learning.js" defer></script>
   <script src="sea-lab.js" defer></script>
   <script src="activity-exports.js" defer></script>
+  <script src="museum-ui.js?v=20261219" defer></script>
 
   <!-- Google Fonts: Gowun Batang (제목/전통 감성) & Noto Sans KR (본문 가독성) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -293,6 +294,7 @@
       pointer-events: none;
     }
   </style>
+  <link rel="stylesheet" href="museum-ui.css?v=20261219" />
 </head>
 <body>
 
@@ -797,7 +799,7 @@
               </p>
 
               <p id="ship-part-desc" class="text-[15px] leading-relaxed text-ink mt-2">
-                왼쪽 거북선 그림 위에 반짝이는 <strong>1번부터 6번 핀</strong>을 눌러보세요.
+                거북선 그림 위에 반짝이는 <strong>1번부터 6번 핀</strong>을 눌러보세요.
                 조선 수군의 돌격용 군선, 거북선의 특징을 살펴볼 수 있어요!
               </p>
               <p id="ship-part-desc-en" class="en-gloss-block mt-2 pt-2 border-t border-mist text-xs text-wood leading-relaxed">
@@ -1720,6 +1722,7 @@
             panels[key].classList.toggle('active', key === tabName);
             panels[key].hidden = key !== tabName;
           });
+          document.dispatchEvent(new CustomEvent('yi:chapter-change',{detail:{name:tabName}}));
         }
 
         tabs.forEach(btn => {
@@ -2142,6 +2145,7 @@
           document.getElementById('quiz-question').textContent = q.question;
           document.getElementById('quiz-question-en').textContent = q.questionEn;
           fbBox.classList.add('hidden');
+          optionsEl.dataset.answered = 'false';
 
           optionsEl.innerHTML = q.options.map((opt, idx) => `
             <button type="button" data-idx="${idx}"
@@ -2174,7 +2178,9 @@
           document.getElementById('quiz-score-live').textContent = `점수: ${state.quizScore * 20}점`;
 
           // 모든 버튼 상태 업데이트
+          optionsEl.dataset.answered = 'true';
           optionsEl.querySelectorAll('.quiz-opt-btn').forEach((btn, idx) => {
+            btn.dataset.yiAnswer = idx === q.answer ? 'correct' : idx === selectedIdx ? 'selected' : 'other';
             btn.disabled = true;
             btn.classList.remove('cursor-pointer', 'hover:border-navy', 'hover:bg-navy/5');
             if (idx === q.answer) {
