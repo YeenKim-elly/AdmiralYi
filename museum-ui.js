@@ -22,6 +22,7 @@ function make(tag,cls,attrs={}){
  return el;
 }
 function init(){
+ if(document.documentElement.classList.contains('museum-modern'))return;
  const stage=$('#app-stage'), main=stage&&$('main',stage), header=stage&&$('.museum-header',stage), nav=header&&$('.museum-nav',header), tools=header&&$('.museum-tools',header);
  if(!stage||!main||!header||!nav||!tools||typeof HTMLDialogElement==='undefined'||typeof HTMLDialogElement.prototype.showModal!=='function')return;
  if(!chapters.every(c=>$('#panel-'+c.id)&&$('.nav-tab[data-tab="'+c.id+'"]',nav)))return;
@@ -192,5 +193,11 @@ function init(){
  resetAssembly.hidden=false;
  document.documentElement.classList.add('museum-modern');update();
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+// Deferred scripts run while readyState is interactive, BEFORE DOMContentLoaded.
+// The main story bootstrap populates its timeline in DOMContentLoaded first.
+if(document.readyState==='complete')init();
+else {
+ document.addEventListener('DOMContentLoaded',init,{once:true});
+ window.addEventListener('load',init,{once:true});
+}
 })();
